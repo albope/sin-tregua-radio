@@ -1,0 +1,9 @@
+# Archivos que genera la comprobación del widget; el código fuente es widget.js, widget.json y look.json
+.new
+.rounds.json
+kept/
+index.html
+preview.json
+replies.json
+start.js
+*.svg

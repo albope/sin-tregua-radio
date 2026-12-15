@@ -1,0 +1,52 @@
+{
+  "level": 3,
+  "use": "personal",
+  "core": "Próximo partido del Levante UD: rival, en casa o fuera, fecha y hora, y cuánto falta; los partidos siguientes; un botón para escuchar la radio Sin Tregua",
+  "asked": "none",
+  "theme": "Levante UD",
+  "manner": null,
+  "build": "holidays",
+  "ideas": [
+    {
+      "name": "Hoja de calendario",
+      "body": "next: una hoja de calendario con el día del partido junto a cuánto falta y el rival",
+      "move": "leaf",
+      "holds": "la hoja muestra el día y el mes del partido; el texto grande, los días que faltan",
+      "own": true,
+      "ground": "#123C8C #0D2E6E #C8142F #FFFFFF, dark #0A2352 #12336F #D93A52 #FFFFFF",
+      "rows": "fecha corta a la izquierda, rival en negrita, hora al final",
+      "fit": 5
+    },
+    {
+      "name": "Semana en puntos",
+      "body": "count: los días que faltan como una fila de puntos, el de hoy encendido y el del partido en grana",
+      "move": "dots",
+      "holds": "cada punto es un día hasta el partido; el último es el día de partido",
+      "own": true,
+      "ground": "#123C8C #0D2E6E #C8142F #FFFFFF, dark #0A2352 #12336F #D93A52 #FFFFFF",
+      "rows": "rival y fecha en una línea, hora atenuada",
+      "fit": 3
+    },
+    {
+      "name": "Dos franjas",
+      "body": "split: una franja azul con el Levante y otra grana con el rival, la cuenta atrás entre ambas",
+      "move": "split",
+      "holds": "cada franja lleva un equipo; en medio, lo que falta para el partido",
+      "own": true,
+      "ground": "#123C8C #0D2E6E #C8142F #FFFFFF, dark #0A2352 #12336F #D93A52 #FFFFFF",
+      "rows": "rival en negrita sobre fecha y hora atenuadas",
+      "fit": 4
+    },
+    {
+      "name": "Solo tipografía",
+      "body": "next: lo que falta en grande, debajo una caja con rival, fecha y hora",
+      "move": "plate",
+      "holds": "el número grande son los días que faltan; la caja, el partido",
+      "own": true,
+      "ground": "#123C8C #0D2E6E #C8142F #FFFFFF, dark #0A2352 #12336F #D93A52 #FFFFFF",
+      "rows": "rival a la izquierda, fecha y hora a la derecha",
+      "fit": 4,
+      "calm": true
+    }
+  ]
+}

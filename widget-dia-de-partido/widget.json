@@ -1,0 +1,20 @@
+{"harness": "2.0", "platform": "android", 
+  "name": "Día de partido",
+  "prompt": "Widget para Android de día de partido del Levante UD: cuenta atrás hasta el próximo partido (rival, fecha y hora) y un indicador de si Sin Tregua está en directo ahora; al tocarlo se abre el reproductor de la radio.",
+  "look": {
+    "level": 3,
+    "style": "Hoja de calendario",
+    "move": "symbol",
+    "idea": "Cuánto falta para el próximo partido del Levante",
+    "hero": "Los días que faltan, en grande, sobre el rival, la fecha y la hora; el botón de escuchar es un balón azul y grana",
+    "archetype": "number",
+    "palette": "azul Levante de fondo, una caja más oscura y el grana de acento, con tinta blanca; más profundo en modo oscuro",
+    "type": "default, el número 34 bold, la etiqueta 15, las filas 13 semibold sobre 13 suave"
+  },
+  "hosts": ["site.api.espn.com"],
+  "connector": null,
+  "updates": [
+    { "kind": "poll", "origin": "inferred", "minutes": 60 },
+    { "kind": "clock", "origin": "asked", "words": "cuenta atrás hasta el próximo partido", "every": 1440 }
+  ]
+}
