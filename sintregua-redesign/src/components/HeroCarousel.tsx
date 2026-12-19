@@ -58,6 +58,7 @@ export default function HeroCarousel({ className = "" }: HeroCarouselProps) {
             src={src}
             alt={`Equipo Sin Tregua Radio ${index + 1}`}
             fill
+            sizes="(min-width: 1024px) 45vw, 100vw"
             className="object-cover"
             priority={index === 0}
           />
@@ -65,8 +66,7 @@ export default function HeroCarousel({ className = "" }: HeroCarouselProps) {
       ))}
 
       {/* Overlay gradiente */}
-      <div className="absolute inset-0 bg-gradient-to-t from-neutral-dark via-neutral-dark/50 to-transparent pointer-events-none" />
-      <div className="absolute inset-0 bg-gradient-to-r from-levante-azul-deep/30 to-levante-granate/20 pointer-events-none" />
+      <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/50 to-transparent pointer-events-none" />
 
       {/* Controles de navegación */}
       {images.length > 1 && (

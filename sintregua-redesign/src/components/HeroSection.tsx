@@ -12,42 +12,42 @@ export default function HeroSection() {
   }, []);
 
   return (
-    <section className="group relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background - Móvil: Gradiente / Desktop: Carrusel */}
+    <section className="relative lg:min-h-screen flex items-center overflow-hidden">
+      {/* Fondo blaugrana */}
       <div className="absolute inset-0">
-        {/* Fondo móvil - Solo gradiente */}
-        <div className="md:hidden absolute inset-0">
-          <div className="absolute inset-0 bg-gradient-to-br from-levante-azul via-levante-azul-deep to-levante-granate" />
-          <div className="absolute inset-0 bg-granota-pattern opacity-30" />
-          <div className="absolute inset-0 shadow-[inset_0_0_150px_rgba(0,0,0,0.4)]" />
-        </div>
-
-        {/* Fondo desktop - Carrusel de imágenes del equipo */}
-        <div className="hidden md:block absolute inset-0">
-          <div className="absolute inset-0 bg-gradient-to-br from-levante-azul via-levante-azul-deep to-levante-granate" />
-          <HeroCarousel className="opacity-60" />
-          <div className="absolute inset-0 bg-granota-pattern opacity-30 pointer-events-none" />
-          <div className="absolute inset-0 shadow-[inset_0_0_200px_rgba(0,0,0,0.5)] pointer-events-none" />
-        </div>
+        <div className="absolute inset-0 bg-gradient-to-br from-levante-azul via-levante-azul-deep to-levante-granate" />
+        <div className="absolute inset-0 bg-granota-pattern opacity-30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10" />
       </div>
 
       {/* Línea dorada decorativa */}
       <div className="absolute top-0 left-0 right-0 h-1 bg-gold-accent opacity-80" />
 
+      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 w-full pt-28 pb-16 lg:pt-36 lg:pb-32 grid lg:grid-cols-[1.1fr_0.9fr] gap-12 lg:gap-16 items-center">
       {/* Contenido principal */}
-      <div className="relative z-10 max-w-5xl mx-auto px-6 lg:px-8 w-full text-center py-32">
-        {/* Título principal */}
-        <h1
-          className={`font-display font-black text-hero-lg lg:text-hero-xl text-white mb-6 transition-all duration-700 delay-100 ${
+      <div>
+        {/* Antetítulo */}
+        <p
+          className={`flex items-center gap-3 text-levante-dorado-light font-display font-bold text-xs sm:text-sm uppercase tracking-[0.14em] sm:tracking-[0.18em] mb-5 transition-all duration-700 ${
             isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
           }`}
         >
-          Bienvenido a la página web del programa con más sentimiento de la radiodifusión mundial
+          <span className="h-px w-10 bg-levante-dorado" aria-hidden="true" />
+          Bienvenido a Sin Tregua Radio
+        </p>
+
+        {/* Título principal */}
+        <h1
+          className={`font-display font-black text-white text-[clamp(2.25rem,4.4vw,4rem)] leading-[1.03] tracking-[-0.025em] mb-6 transition-all duration-700 delay-100 ${
+            isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+          }`}
+        >
+          El programa con más sentimiento de la radiodifusión mundial
         </h1>
 
         {/* Tagline */}
         <p
-          className={`text-xl lg:text-2xl text-white/80 leading-relaxed mb-12 max-w-3xl mx-auto font-body transition-all duration-700 delay-200 ${
+          className={`text-lg lg:text-xl text-white/80 leading-relaxed mb-9 max-w-xl font-body transition-all duration-700 delay-200 ${
             isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
           }`}
         >
@@ -56,7 +56,7 @@ export default function HeroSection() {
 
         {/* CTAs */}
         <div
-          className={`flex flex-col sm:flex-row items-center justify-center gap-4 transition-all duration-700 delay-300 ${
+          className={`flex flex-col sm:flex-row sm:items-center gap-4 transition-all duration-700 delay-300 ${
             isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
           }`}
         >
@@ -67,7 +67,7 @@ export default function HeroSection() {
               e.preventDefault();
               document.getElementById('radio-player')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }}
-            className="group inline-flex items-center gap-3 px-8 py-4 bg-levante-granate text-white font-display font-bold text-lg rounded-full hover:bg-levante-granate-deep transition-all duration-300 hover:shadow-glow-granate"
+            className="group inline-flex items-center justify-center gap-3 px-8 py-4 bg-levante-granate text-white font-display font-bold text-lg rounded-full hover:bg-levante-granate-deep transition-all duration-300 hover:shadow-glow-granate"
           >
             <span className="relative flex h-3 w-3">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
@@ -100,7 +100,7 @@ export default function HeroSection() {
             href={SOCIAL_LINKS.patreon}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-3 px-8 py-4 bg-white/10 backdrop-blur-sm text-white font-display font-bold text-lg rounded-full border border-white/20 hover:bg-levante-dorado hover:text-neutral-dark hover:border-levante-dorado transition-all duration-300"
+            className="group inline-flex items-center justify-center gap-3 px-8 py-4 bg-white/10 backdrop-blur-sm text-white font-display font-bold text-lg rounded-full border border-white/20 hover:bg-levante-dorado hover:text-neutral-dark hover:border-levante-dorado transition-all duration-300"
           >
             <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
               <path d="M14.82 2.41c3.96 0 7.18 3.24 7.18 7.21 0 3.96-3.22 7.18-7.18 7.18-3.97 0-7.21-3.22-7.21-7.18 0-3.97 3.24-7.21 7.21-7.21M2 21.6h3.5V2.41H2V21.6z" />
@@ -111,11 +111,11 @@ export default function HeroSection() {
 
         {/* Redes sociales */}
         <div
-          className={`mt-12 flex items-center justify-center gap-4 transition-all duration-700 delay-400 ${
+          className={`mt-10 flex items-center gap-4 transition-all duration-700 delay-400 ${
             isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
           }`}
         >
-          <span className="text-white/50 text-sm">Síguenos:</span>
+          <span className="text-white/60 text-sm">Síguenos:</span>
           <a
             href={SOCIAL_LINKS.twitter}
             target="_blank"
@@ -152,19 +152,17 @@ export default function HeroSection() {
         </div>
       </div>
 
-      {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-float">
-        <div className="flex flex-col items-center gap-2 text-white/40">
-          <span className="text-xs uppercase tracking-widest">Scroll</span>
-          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M19 14l-7 7m0 0l-7-7m7 7V3"
-            />
-          </svg>
+      {/* Foto del equipo, a su tamaño real para que se vea nítida */}
+      <div
+        className={`relative transition-all duration-700 delay-300 ${
+          isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+        }`}
+      >
+        <div className="absolute inset-0 translate-x-3 translate-y-3 rounded-3xl border border-levante-dorado/50" aria-hidden="true" />
+        <div className="group relative aspect-[3/2] rounded-3xl overflow-hidden shadow-elevated ring-1 ring-white/15">
+          <HeroCarousel />
         </div>
+      </div>
       </div>
     </section>
   );
