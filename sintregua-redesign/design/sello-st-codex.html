@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sello ST · Sin Tregua Radio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700;900&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#003366;--blue:#004D98;--wine:#A50044;--gold:#8A6A26;--rule:#00336629}
+body{margin:0;color:var(--ink);font:400 16px/1.45 Barlow,sans-serif}
+body:before{content:"";display:block;height:7px;background:linear-gradient(100deg,var(--blue) 50%,var(--wine) 50%)}
+main{width:93%;max-width:1456px;margin:auto;padding-bottom:72px}
+header,.meta,h2,.bar,.brand,.panel,.sub,.sizes,.keys>div{display:flex;align-items:center}
+header,.meta,h2,.bar{justify-content:space-between}
+.meta,.keys,.tag,small{font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+.meta{padding:21px 0;border-bottom:1px solid var(--ink)}
+.meta span:last-child,.tag,h2 b{color:var(--wine)}
+header{padding:38px 0 42px;gap:24px;flex-wrap:wrap}
+h1,h2,p{margin:0}
+h1{font-size:clamp(54px,6.6vw,102px);letter-spacing:-.035em;line-height:1;font-weight:900}
+header p{max-width:390px;font-size:18px;line-height:1.35}
+.sheet{overflow:auto}
+.sheet h2{position:sticky;left:0}
+@media(max-width:850px){
+.sheet{scroll-snap-type:x proximity}
+.pair>div{scroll-snap-align:center}
+.sheet h2{width:93vw}
+.hero .brand{font-size:min(21cqw,19vw)}
+}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;min-width:1056px}
+.keys>div{gap:12px;padding:13px 0;border-top:2px solid currentColor}
+.keys div+div{color:var(--wine)}
+.keys span{font-size:15px;letter-spacing:0;border-right:1px solid;padding-right:12px}
+h2{font-size:24px;letter-spacing:-.02em;border-top:1px solid var(--rule);padding:16px 0;margin-top:40px}
+h2 b{margin-right:14px;font-size:14px;vertical-align:3px;letter-spacing:.06em}
+small{color:var(--gold)}
+.panel{justify-content:center;gap:32px;position:relative}
+.panel,.bar{color:white;background:var(--blue)}
+.hero{height:clamp(240px,21vw,330px);container-type:inline-size}
+.paper{background:white;color:var(--ink);outline:1px solid var(--rule);outline-offset:-1px;--accent:var(--gold)}
+.brand{gap:.272727em;font-size:44px;white-space:nowrap;line-height:1;--accent:#D4B87A}
+.brand svg{width:1em;height:1em}
+.hero .brand{font-size:21cqw}
+.word{display:grid;gap:.13636em}
+.name{font-size:.477273em;font-weight:900;letter-spacing:.022em}
+.sub{font-size:.220455em;letter-spacing:.4em;font-weight:700;gap:.82em;color:var(--accent)}
+.sub span{margin-right:-.4em}
+.sub:before,.sub:after{content:"";height:.1031em;flex:1;background:currentColor}
+.new .brand{gap:.25em}
+.new .name{font-size:.5em;letter-spacing:.012em;margin-right:-.012em}
+.new .word{gap:.090909em}
+.new .sub{font-size:.25em;letter-spacing:.32em;gap:.72em}
+.new .sub span{margin-right:-.32em}
+.new .sub:before,.new .sub:after{height:.090909em}
+.paper .brand{--accent:var(--gold)}
+.bar{height:78px;padding:0 20px;background:linear-gradient(110deg,var(--blue),var(--ink) 57%,var(--wine) 100%)}
+.scroll,.night{background:var(--ink)}
+.scroll{height:66px}
+nav{display:flex;gap:18px;font-size:14px;font-weight:600}
+button{color:white;background:var(--wine);border:1px solid #FFFFFF66;border-radius:6px;padding:10px 13px;font:700 12px Barlow;letter-spacing:.035em}
+button:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:white;margin-right:8px;vertical-align:1px}
+.mobile{width:390px;height:68px;margin:auto}
+.mobile>svg{width:24px}
+
+.apps{height:266px;gap:56px}
+figure{margin:0;display:grid;place-items:center;gap:10px}
+.icon{position:relative;display:block}
+.icon:after{content:"";position:absolute;inset:10%;border:1px dashed white;border-radius:50%;opacity:.85}
+figcaption{font-size:13px;font-weight:600}
+.sizes{justify-content:space-evenly;padding:28px 0}
+.sizes figure{height:328px;grid-template-rows:32px 256px 20px}
+.mono{height:156px}
+.mono .brand{font-size:72px;--accent:currentColor}
+.defs{position:absolute;width:0;height:0}
+.notes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;margin:12px 0 32px}
+h3{margin:0 0 6px;font-size:19px}
+pre{font:400 16px/1.55 Barlow,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;padding:32px;background:var(--ink);color:white;margin:0}
+pre strong{color:#D4B87A;letter-spacing:.07em}
+.hint{display:none}
+@media(max-width:1140px){.hint{display:block;color:var(--wine);margin:0 0 16px}.sheet{margin-right:-3.5vw}.notes{grid-template-columns:1fr}pre{padding:18px}.meta{font-size:10px}h2{font-size:20px}small{font-size:10px}}
+
+@media(max-width:850px){
+.sheet{margin-inline:calc((93vw - 100vw)/2);scroll-snap-type:x proximity}
+.sheet h2{width:100vw;padding-inline:3.5vw}
+.pair{min-width:0;width:max-content;grid-template-columns:repeat(2,max(390px,100vw))}
+.keys>div{padding-inline:3.5vw}
+.bar:not(.mobile){padding-inline:12px}
+.bar:not(.mobile) nav a:not(:first-child){display:none}
+.sizes{gap:0}
+.mono .brand{font-size:min(72px,17vw)}
+}
+@media(max-width:460px){
+.sizes{flex-direction:column;gap:28px}
+.sizes figure:last-child{height:200px;grid-template-rows:32px 128px 20px}
+.apps{gap:32px}
+}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="base-normal" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs><clipPath id="base-normal-cut">
+    <rect x="5" y="5" width="38" height="38" rx="10" />
+  </clipPath></defs>
+  <g clip-path="url(#base-normal-cut)">
+    <rect width="48" height="48" fill="#004D98"/>
+    <path d="M27.6 5H43V43H20.6Z" fill="#A50044"/>
+  </g>
+  <rect x="1.2" y="1.2" width="45.6" height="45.6" rx="13.4" fill="none" stroke="#C5A059" stroke-width="1.3"/>
+  <text x="24.5" y="31.1" text-anchor="middle" font-family="Barlow" font-weight="900" font-size="20" letter-spacing="-1" fill="#FFFFFF">ST</text>
+</symbol>
+<symbol id="base-app" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs><clipPath id="base-app-cut">
+    <rect x="0" y="0" width="48" height="48" rx="0" />
+  </clipPath></defs>
+  <g clip-path="url(#base-app-cut)">
+    <rect width="48" height="48" fill="#004D98"/>
+    <path d="M28.6 0H48V48H19.4Z" fill="#A50044"/>
+  </g>
+  <rect x="3.4" y="3.4" width="41.2" height="41.2" rx="9.5" fill="none" stroke="#C5A059" stroke-width="1.1"/>
+  <text x="24.6" y="32.6" text-anchor="middle" font-family="Barlow" font-weight="900" font-size="24" letter-spacing="-1.2" fill="#FFFFFF">ST</text>
+</symbol>
+<symbol id="base-tiny" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs><clipPath id="base-tiny-cut">
+    <rect x="5" y="5" width="38" height="38" rx="10" />
+  </clipPath></defs>
+  <g clip-path="url(#base-tiny-cut)">
+    <rect width="48" height="48" fill="#004D98"/>
+    <path d="M27.6 5H43V43H20.6Z" fill="#A50044"/>
+  </g>
+  <rect x="1.2" y="1.2" width="45.6" height="45.6" rx="13.4" fill="none" stroke="#C5A059" stroke-width="1.3"/>
+  <text x="24.5" y="31.1" text-anchor="middle" font-family="Barlow" font-weight="900" font-size="20" letter-spacing="-1" fill="#FFFFFF">ST</text>
+</symbol>
+<symbol id="base-light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+<mask id="base-light-cut" mask-type="luminance">  <rect x="5" y="5" width="38" height="38" rx="10" fill="white"/>  <text x="24.5" y="31.1" text-anchor="middle" font-family="Barlow" font-weight="900" font-size="20" letter-spacing="-1" fill="black">ST</text></mask>
+<rect width="48" height="48" fill="#FFFFFF" mask="url(#base-light-cut)"/>  <rect x="1.2" y="1.2" width="45.6" height="45.6" rx="13.4" fill="none" stroke="#FFFFFF" stroke-width="1.3"/>
+</symbol>
+<symbol id="base-dark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+<mask id="base-dark-cut" mask-type="luminance">  <rect x="5" y="5" width="38" height="38" rx="10" fill="white"/>  <text x="24.5" y="31.1" text-anchor="middle" font-family="Barlow" font-weight="900" font-size="20" letter-spacing="-1" fill="black">ST</text></mask>
+<rect width="48" height="48" fill="#003366" mask="url(#base-dark-cut)"/>  <rect x="1.2" y="1.2" width="45.6" height="45.6" rx="13.4" fill="none" stroke="#003366" stroke-width="1.3"/>
+</symbol>
+<symbol id="new-normal" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs><clipPath id="new-normal-cut">
+    <rect x="4.5" y="4.5" width="39" height="39" rx="10" />
+  </clipPath></defs>
+  <g clip-path="url(#new-normal-cut)">
+    <rect width="48" height="48" fill="#004D98"/>
+    <path d="M28 0H48V48H20Z" fill="#A50044"/>
+  </g>
+  <rect x="0.75" y="0.75" width="46.5" height="46.5" rx="13.75" fill="none" stroke="#C5A059" stroke-width="1.5"/>
+  <g fill="#FFFFFF" transform="matrix(1 0 -.166667 1 4 0)">
+    <path d="M22.8 21H17.6C17.6 19.7 17 19 15.7 19C14.6 19 14 19.5 14 20.3C14 21.3 14.9 21.7 17.4 22.4C21.2 23.5 23 25 23 27.9C23 31.4 20.1 33.4 15.9 33.4C11.3 33.4 8.6 31.1 8.6 27H14C14 28.5 14.7 29.1 16 29.1C17.2 29.1 17.8 28.6 17.8 27.8C17.8 26.9 16.8 26.4 14.4 25.7C10.8 24.7 8.8 23.4 8.8 20.2C8.8 16.8 11.6 14.6 15.8 14.6C20.2 14.6 22.8 16.9 22.8 21Z"/>
+    <path d="M25 15H39V20H35V33H29.5V20H25Z"/>
+  </g>
+</symbol>
+<symbol id="new-app" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs><clipPath id="new-app-cut">
+    <rect x="0" y="0" width="48" height="48" rx="0" />
+  </clipPath></defs>
+  <g clip-path="url(#new-app-cut)">
+    <rect width="48" height="48" fill="#004D98"/>
+    <path d="M28 0H48V48H20Z" fill="#A50044"/>
+  </g>
+  <rect x="2.75" y="2.75" width="42.5" height="42.5" rx="10" fill="none" stroke="#C5A059" stroke-width="1.5"/>
+  <g fill="#FFFFFF" transform="translate(24 24) scale(.94) translate(-24 -24) matrix(1 0 -.166667 1 4 0)">
+    <path d="M22.8 21H17.6C17.6 19.7 17 19 15.7 19C14.6 19 14 19.5 14 20.3C14 21.3 14.9 21.7 17.4 22.4C21.2 23.5 23 25 23 27.9C23 31.4 20.1 33.4 15.9 33.4C11.3 33.4 8.6 31.1 8.6 27H14C14 28.5 14.7 29.1 16 29.1C17.2 29.1 17.8 28.6 17.8 27.8C17.8 26.9 16.8 26.4 14.4 25.7C10.8 24.7 8.8 23.4 8.8 20.2C8.8 16.8 11.6 14.6 15.8 14.6C20.2 14.6 22.8 16.9 22.8 21Z"/>
+    <path d="M25 15H39V20H35V33H29.5V20H25Z"/>
+  </g>
+</symbol>
+<symbol id="new-tiny" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <defs><clipPath id="new-tiny-cut">
+    <rect x="0.5" y="0.5" width="15" height="15" rx="3.5" />
+  </clipPath></defs>
+  <g clip-path="url(#new-tiny-cut)">
+    <rect width="16" height="16" fill="#004D98"/>
+    <path d="M9.5 0H16V16H6.5Z" fill="#A50044"/>
+  </g>
+  <rect x="0.5" y="0.5" width="15" height="15" rx="3.5" fill="none" stroke="#C5A059" stroke-width="1"/>
+  <g fill="#FFFFFF" transform="matrix(1 0 -.1875 1 1.5 0)">
+    <path d="M7.6 6.7H5.7Q5.7 5.6 4.9 5.6Q4.2 5.6 4.2 6.2C4.2 7.3 7.7 6.9 7.7 9.7Q7.7 12.1 5 12.1Q2.2 12.1 2.2 9.3H4.2Q4.2 10.4 5 10.4Q5.7 10.4 5.7 9.8C5.7 8.7 2.3 9.1 2.3 6.3Q2.3 3.9 5 3.9Q7.6 3.9 7.6 6.7Z"/>
+    <path d="M8.6 4H13.8V6H12.2V12H10.2V6H8.6Z"/>
+  </g>
+</symbol>
+<symbol id="new-light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+<mask id="new-light-cut" mask-type="luminance">  <rect x="4.5" y="4.5" width="39" height="39" rx="10" fill="white"/>  <g fill="black" transform="matrix(1 0 -.166667 1 4 0)">
+    <path transform="translate(.6 0) scale(.94 1)" d="M22.8 21H17.6C17.6 19.7 17 19 15.7 19C14.6 19 14 19.5 14 20.3C14 21.3 14.9 21.7 17.4 22.4C21.2 23.5 23 25 23 27.9C23 31.4 20.1 33.4 15.9 33.4C11.3 33.4 8.6 31.1 8.6 27H14C14 28.5 14.7 29.1 16 29.1C17.2 29.1 17.8 28.6 17.8 27.8C17.8 26.9 16.8 26.4 14.4 25.7C10.8 24.7 8.8 23.4 8.8 20.2C8.8 16.8 11.6 14.6 15.8 14.6C20.2 14.6 22.8 16.9 22.8 21Z"/>
+    <path transform="translate(2.4 0) scale(.94 1)" d="M25 15H39V20H35V33H29.5V20H25Z"/>
+  </g><path d="M28 0L20 48" stroke="black" stroke-width="1"/></mask>
+<rect width="48" height="48" fill="#FFFFFF" mask="url(#new-light-cut)"/>  <rect x="0.75" y="0.75" width="46.5" height="46.5" rx="13.75" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+</symbol>
+<symbol id="new-dark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+<mask id="new-dark-cut" mask-type="luminance">  <rect x="4.5" y="4.5" width="39" height="39" rx="10" fill="white"/>  <g fill="black" transform="matrix(1 0 -.166667 1 4 0)">
+    <path transform="translate(.6 0) scale(.94 1)" d="M22.8 21H17.6C17.6 19.7 17 19 15.7 19C14.6 19 14 19.5 14 20.3C14 21.3 14.9 21.7 17.4 22.4C21.2 23.5 23 25 23 27.9C23 31.4 20.1 33.4 15.9 33.4C11.3 33.4 8.6 31.1 8.6 27H14C14 28.5 14.7 29.1 16 29.1C17.2 29.1 17.8 28.6 17.8 27.8C17.8 26.9 16.8 26.4 14.4 25.7C10.8 24.7 8.8 23.4 8.8 20.2C8.8 16.8 11.6 14.6 15.8 14.6C20.2 14.6 22.8 16.9 22.8 21Z"/>
+    <path transform="translate(2.4 0) scale(.94 1)" d="M25 15H39V20H35V33H29.5V20H25Z"/>
+  </g><path d="M28 0L20 48" stroke="black" stroke-width="1"/></mask>
+<rect width="48" height="48" fill="#003366" mask="url(#new-dark-cut)"/>  <rect x="0.75" y="0.75" width="46.5" height="46.5" rx="13.75" fill="none" stroke="#003366" stroke-width="1.5"/>
+</symbol>
+</svg>
+<main>
+<div class="meta"><span>Sin Tregua Radio</span><span>Valencia · Desde 2006</span></div>
+<header><h1>Sello ST</h1><p>Un mismo ángulo para la S, la T y el corte azulgrana. Del rótulo de la radio al icono de 16&nbsp;píxeles.</p></header>
+<p class="hint">Desliza para comparar las dos versiones →</p>
+<div class="sheet" tabindex="0" aria-label="Comparativa de identidad">
+<div class="pair keys"><div><span>A</span>Línea base</div><div><span>B</span>Propuesta · Corte 1/6</div></div>
+<div class="pair">
+<div class="base panel hero"><div class="brand"><svg width="44" height="44" aria-hidden="true"><use href="#base-normal"/></svg><div class="word"><span class="name">SIN TREGUA</span><span class="sub"><span>RADIO</span></span></div></div></div>
+<div class="new panel hero"><div class="brand"><svg width="44" height="44" aria-hidden="true"><use href="#new-normal"/></svg><div class="word"><span class="name">SIN TREGUA</span><span class="sub"><span>RADIO</span></span></div></div></div>
+</div>
+
+<h2><span><b>01</b>Cabecera</span><small>Inicio · 78 px</small></h2>
+<div class="pair">
+<div class="base bar "><div class="brand"><svg width="44" height="44" aria-hidden="true"><use href="#base-normal"/></svg><div class="word"><span class="name">SIN TREGUA</span><span class="sub"><span>RADIO</span></span></div></div><nav><a>Inicio</a><a>Programas</a><a>Equipo</a></nav><button type="button">EN DIRECTO</button></div>
+<div class="new bar "><div class="brand"><svg width="44" height="44" aria-hidden="true"><use href="#new-normal"/></svg><div class="word"><span class="name">SIN TREGUA</span><span class="sub"><span>RADIO</span></span></div></div><nav><a>Inicio</a><a>Programas</a><a>Equipo</a></nav><button type="button">EN DIRECTO</button></div>
+</div>
+
+<h2><span><b>02</b>Al desplazarse</span><small>66 px</small></h2>
+<div class="pair">
+<div class="base bar scroll"><div class="brand"><svg width="44" height="44" aria-hidden="true"><use href="#base-normal"/></svg><div class="word"><span class="name">SIN TREGUA</span><span class="sub"><span>RADIO</span></span></div></div><nav><a>Inicio</a><a>Programas</a><a>Equipo</a></nav><button type="button">EN DIRECTO</button></div>
+<div class="new bar scroll"><div class="brand"><svg width="44" height="44" aria-hidden="true"><use href="#new-normal"/></svg><div class="word"><span class="name">SIN TREGUA</span><span class="sub"><span>RADIO</span></span></div></div><nav><a>Inicio</a><a>Programas</a><a>Equipo</a></nav><button type="button">EN DIRECTO</button></div>
+</div>
+
+<h2><span><b>03</b>Móvil</span><small>390 × 68 px</small></h2>
+<div class="pair">
+<div class="base bar mobile"><div class="brand"><svg width="44" height="44" aria-hidden="true"><use href="#base-normal"/></svg><div class="word"><span class="name">SIN TREGUA</span><span class="sub"><span>RADIO</span></span></div></div><svg viewBox="0 0 24 24"><path d="M1 5H23M1 12H23M1 19H23" stroke="white" stroke-width="2"/></svg></div>
+<div class="new bar mobile"><div class="brand"><svg width="44" height="44" aria-hidden="true"><use href="#new-normal"/></svg><div class="word"><span class="name">SIN TREGUA</span><span class="sub"><span>RADIO</span></span></div></div><svg viewBox="0 0 24 24"><path d="M1 5H23M1 12H23M1 19H23" stroke="white" stroke-width="2"/></svg></div>
+</div>
+
+<h2><span><b>04</b>Fondo blanco</span><small>Dorado oscuro</small></h2>
+<div class="pair">
+<div class="base panel hero paper"><div class="brand"><svg width="44" height="44" aria-hidden="true"><use href="#base-normal"/></svg><div class="word"><span class="name">SIN TREGUA</span><span class="sub"><span>RADIO</span></span></div></div></div>
+<div class="new panel hero paper"><div class="brand"><svg width="44" height="44" aria-hidden="true"><use href="#new-normal"/></svg><div class="word"><span class="name">SIN TREGUA</span><span class="sub"><span>RADIO</span></span></div></div></div>
+</div>
+
+<h2><span><b>05</b>Icono de aplicación</span><small>Zona segura · Ø 80 %</small></h2>
+<div class="pair">
+<div class="base panel apps paper"><figure><div class="icon" style="height:180px"><svg width="180" height="180" aria-hidden="true"><use href="#base-app"/></svg></div><figcaption>180 px</figcaption></figure><figure><div class="icon" style="height:76px"><svg width="76" height="76" aria-hidden="true"><use href="#base-app"/></svg></div><figcaption>76 px</figcaption></figure></div>
+<div class="new panel apps paper"><figure><div class="icon" style="height:180px"><svg width="180" height="180" aria-hidden="true"><use href="#new-app"/></svg></div><figcaption>180 px</figcaption></figure><figure><div class="icon" style="height:76px"><svg width="76" height="76" aria-hidden="true"><use href="#new-app"/></svg></div><figcaption>76 px</figcaption></figure></div>
+</div>
+
+<h2><span><b>06</b>Pestaña del navegador</span><small>Tamaño real y ampliación</small></h2>
+<div class="pair">
+<div class="base sizes night panel"><figure><svg width="32" height="32" aria-hidden="true"><use href="#base-normal"/></svg><svg width="256" height="256" aria-hidden="true"><use href="#base-normal"/></svg><figcaption>32 px · ×8</figcaption></figure><figure><svg width="16" height="16" aria-hidden="true"><use href="#base-tiny"/></svg><svg width="128" height="128" aria-hidden="true"><use href="#base-tiny"/></svg><figcaption>16 px · ×8</figcaption></figure></div>
+<div class="new sizes night panel"><figure><svg width="32" height="32" aria-hidden="true"><use href="#new-normal"/></svg><svg width="256" height="256" aria-hidden="true"><use href="#new-normal"/></svg><figcaption>32 px · ×8</figcaption></figure><figure><svg width="16" height="16" aria-hidden="true"><use href="#new-tiny"/></svg><svg width="128" height="128" aria-hidden="true"><use href="#new-tiny"/></svg><figcaption>16 px · ×8</figcaption></figure></div>
+</div>
+
+<h2><span><b>07</b>Una tinta</span><small>Blanco</small></h2>
+<div class="pair">
+<div class="base panel mono night"><div class="brand"><svg width="44" height="44" aria-hidden="true"><use href="#base-light"/></svg><div class="word"><span class="name">SIN TREGUA</span><span class="sub"><span>RADIO</span></span></div></div></div>
+<div class="new panel mono night"><div class="brand"><svg width="44" height="44" aria-hidden="true"><use href="#new-light"/></svg><div class="word"><span class="name">SIN TREGUA</span><span class="sub"><span>RADIO</span></span></div></div></div>
+</div>
+
+<h2><span><b>08</b>Una tinta</span><small>Azul oscuro</small></h2>
+<div class="pair">
+<div class="base panel mono paper"><div class="brand"><svg width="44" height="44" aria-hidden="true"><use href="#base-dark"/></svg><div class="word"><span class="name">SIN TREGUA</span><span class="sub"><span>RADIO</span></span></div></div></div>
+<div class="new panel mono paper"><div class="brand"><svg width="44" height="44" aria-hidden="true"><use href="#new-dark"/></svg><div class="word"><span class="name">SIN TREGUA</span><span class="sub"><span>RADIO</span></span></div></div></div>
+</div>
+
+</div>
+<h2><span><b>09</b>Construcción</span><small>Propuesta B</small></h2>
+
+<div class="notes">
+<div><h3>48 × 48 unidades</h3><p>El campo mide 39 unidades y tiene un radio de 10. El eje del filo queda a 3,75 unidades del campo, con radio 13,75 y grosor 1,5. Ambos arcos comparten centro.</p></div>
+<div><h3>Una unidad por cada seis</h3><p>El corte va de (28, 0) a (20, 48). La T mide 18 unidades de alto. La S sobresale 0,4 por arriba y por abajo para igualar la altura percibida.</p></div>
+<div><h3>Reducción a 16 px</h3><p>El filo ocupa un píxel completo. El corte recorre tres píxeles en horizontal de extremo a extremo y las letras ocupan ocho de alto.</p></div>
+</div>
+<pre><strong>COMPOSICIÓN · CABECERA</strong>
+Sello 44 × 44 px · Separación 11 px
+SIN TREGUA · Barlow 900 · 22 px · tracking 0,012 em
+RADIO · Barlow 700 · 11 px · tracking 0,32 em
+Interlínea de cada caja al 100 % · Separación 4 px · Filetes 1 px
+
+<strong>CRITERIO</strong>
+Las iniciales trazadas mantienen su forma aunque Barlow tarde en cargar.
+La inclinación compartida deja limpio el paso entre la S y la T.
+Los radios concéntricos mantienen constante el aire alrededor del color.
+RADIO crece de 9,7 a 11 px para ganar lectura en la cabecera.
+A una tinta, una ranura conserva la división azulgrana.
+
+<strong>REVISIÓN EN NAVEGADOR</strong>
+Ajusté la escala del icono para que la punta de la T quede dentro del círculo seguro.
+Corregí el recorte de las esquinas a 16 px y alineé el filo de 32 px con la retícula de píxeles.
+Separé los trazos del corte en la versión a una tinta para evitar que se unan.
+
+<strong>SELLO · SVG</strong>
+&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"&gt;
+  &lt;defs&gt;&lt;clipPath id="new-normal-cut"&gt;
+    &lt;rect x="4.5" y="4.5" width="39" height="39" rx="10" /&gt;
+  &lt;/clipPath&gt;&lt;/defs&gt;
+  &lt;g clip-path="url(#new-normal-cut)"&gt;
+    &lt;rect width="48" height="48" fill="#004D98"/&gt;
+    &lt;path d="M28 0H48V48H20Z" fill="#A50044"/&gt;
+  &lt;/g&gt;
+  &lt;rect x="0.75" y="0.75" width="46.5" height="46.5" rx="13.75" fill="none" stroke="#C5A059" stroke-width="1.5"/&gt;
+  &lt;g fill="#FFFFFF" transform="matrix(1 0 -.166667 1 4 0)"&gt;
+    &lt;path d="M22.8 21H17.6C17.6 19.7 17 19 15.7 19C14.6 19 14 19.5 14 20.3C14 21.3 14.9 21.7 17.4 22.4C21.2 23.5 23 25 23 27.9C23 31.4 20.1 33.4 15.9 33.4C11.3 33.4 8.6 31.1 8.6 27H14C14 28.5 14.7 29.1 16 29.1C17.2 29.1 17.8 28.6 17.8 27.8C17.8 26.9 16.8 26.4 14.4 25.7C10.8 24.7 8.8 23.4 8.8 20.2C8.8 16.8 11.6 14.6 15.8 14.6C20.2 14.6 22.8 16.9 22.8 21Z"/&gt;
+    &lt;path d="M25 15H39V20H35V33H29.5V20H25Z"/&gt;
+  &lt;/g&gt;
+&lt;/svg&gt;
+
+<strong>APLICACIÓN · SVG</strong>
+&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"&gt;
+  &lt;defs&gt;&lt;clipPath id="new-app-cut"&gt;
+    &lt;rect x="0" y="0" width="48" height="48" rx="0" /&gt;
+  &lt;/clipPath&gt;&lt;/defs&gt;
+  &lt;g clip-path="url(#new-app-cut)"&gt;
+    &lt;rect width="48" height="48" fill="#004D98"/&gt;
+    &lt;path d="M28 0H48V48H20Z" fill="#A50044"/&gt;
+  &lt;/g&gt;
+  &lt;rect x="2.75" y="2.75" width="42.5" height="42.5" rx="10" fill="none" stroke="#C5A059" stroke-width="1.5"/&gt;
+  &lt;g fill="#FFFFFF" transform="translate(24 24) scale(.94) translate(-24 -24) matrix(1 0 -.166667 1 4 0)"&gt;
+    &lt;path d="M22.8 21H17.6C17.6 19.7 17 19 15.7 19C14.6 19 14 19.5 14 20.3C14 21.3 14.9 21.7 17.4 22.4C21.2 23.5 23 25 23 27.9C23 31.4 20.1 33.4 15.9 33.4C11.3 33.4 8.6 31.1 8.6 27H14C14 28.5 14.7 29.1 16 29.1C17.2 29.1 17.8 28.6 17.8 27.8C17.8 26.9 16.8 26.4 14.4 25.7C10.8 24.7 8.8 23.4 8.8 20.2C8.8 16.8 11.6 14.6 15.8 14.6C20.2 14.6 22.8 16.9 22.8 21Z"/&gt;
+    &lt;path d="M25 15H39V20H35V33H29.5V20H25Z"/&gt;
+  &lt;/g&gt;
+&lt;/svg&gt;
+
+<strong>PESTAÑA · SVG DE 16 PX</strong>
+&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"&gt;
+  &lt;defs&gt;&lt;clipPath id="new-tiny-cut"&gt;
+    &lt;rect x="0.5" y="0.5" width="15" height="15" rx="3.5" /&gt;
+  &lt;/clipPath&gt;&lt;/defs&gt;
+  &lt;g clip-path="url(#new-tiny-cut)"&gt;
+    &lt;rect width="16" height="16" fill="#004D98"/&gt;
+    &lt;path d="M9.5 0H16V16H6.5Z" fill="#A50044"/&gt;
+  &lt;/g&gt;
+  &lt;rect x="0.5" y="0.5" width="15" height="15" rx="3.5" fill="none" stroke="#C5A059" stroke-width="1"/&gt;
+  &lt;g fill="#FFFFFF" transform="matrix(1 0 -.1875 1 1.5 0)"&gt;
+    &lt;path d="M7.6 6.7H5.7Q5.7 5.6 4.9 5.6Q4.2 5.6 4.2 6.2C4.2 7.3 7.7 6.9 7.7 9.7Q7.7 12.1 5 12.1Q2.2 12.1 2.2 9.3H4.2Q4.2 10.4 5 10.4Q5.7 10.4 5.7 9.8C5.7 8.7 2.3 9.1 2.3 6.3Q2.3 3.9 5 3.9Q7.6 3.9 7.6 6.7Z"/&gt;
+    &lt;path d="M8.6 4H13.8V6H12.2V12H10.2V6H8.6Z"/&gt;
+  &lt;/g&gt;
+&lt;/svg&gt;</pre>
+</main>
+</body>
+</html>
