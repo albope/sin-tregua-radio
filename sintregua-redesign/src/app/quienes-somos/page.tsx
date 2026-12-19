@@ -17,51 +17,40 @@ export default function QuienesSomosPage() {
     <main className="min-h-screen bg-neutral-offwhite">
       <Navbar />
 
-      {/* Hero Section */}
-      <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden">
-        {/* Background */}
-        <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-gradient-to-br from-levante-azul via-levante-azul-deep to-levante-granate" />
-          <Image
-            src={IMAGES.heroAlt}
-            alt="Equipo Sin Tregua"
-            fill
-            className="object-cover opacity-40"
-            priority
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-neutral-dark via-neutral-dark/50 to-transparent" />
-          <div className="absolute inset-0 bg-granota-pattern opacity-20" />
-        </div>
-
-        {/* Línea dorada */}
+      {/* Cabecera de página, igual que la de la galería */}
+      <section className="pt-32 pb-20 bg-gradient-to-br from-levante-azul-deep via-levante-azul to-levante-granate relative overflow-hidden">
+        <div className="absolute inset-0 bg-granota-pattern opacity-20" />
         <div className="absolute top-0 left-0 right-0 h-1 bg-gold-accent" />
 
-        {/* Contenido */}
-        <div className="relative z-10 max-w-4xl mx-auto px-6 lg:px-8 text-center py-32">
+        <div className="relative max-w-4xl mx-auto px-6 lg:px-8 text-center">
           <span
             className={`inline-block px-4 py-2 bg-levante-dorado/20 text-levante-dorado text-xs font-bold uppercase tracking-wider rounded-full mb-6 transition-all duration-700 ${
               isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             }`}
           >
-            Quiénes Somos
+            Sin Tregua Radio
           </span>
 
           <h1
-            className={`font-display font-black text-hero-lg lg:text-hero-xl text-white mb-6 transition-all duration-700 delay-100 ${
+            className={`font-display font-black text-hero-lg lg:text-hero-xl text-white mb-4 transition-all duration-700 delay-100 ${
+              isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+            }`}
+          >
+            Quiénes somos
+          </h1>
+
+          <p
+            className={`text-white/80 text-lg lg:text-xl max-w-2xl mx-auto transition-all duration-700 delay-200 ${
               isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
             }`}
           >
             {ABOUT_TEXT.title}
-          </h1>
+          </p>
         </div>
       </section>
 
       {/* Contenido Principal */}
       <section className="py-20 lg:py-28 bg-white relative overflow-hidden">
-        {/* Decoraciones */}
-        <div className="absolute top-0 right-0 w-96 h-96 bg-levante-azul/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-levante-granate/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
-
         <div className="relative max-w-4xl mx-auto px-6 lg:px-8">
           {/* Historia */}
           <div className="mb-16">
