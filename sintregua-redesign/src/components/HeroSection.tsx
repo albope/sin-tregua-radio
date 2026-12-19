@@ -33,7 +33,7 @@ export default function HeroSection() {
           }`}
         >
           <span className="h-px w-10 bg-levante-dorado" aria-hidden="true" />
-          Bienvenido a Sin Tregua Radio
+          Bienvenido a Sin Tregua
         </p>
 
         {/* Título principal */}
