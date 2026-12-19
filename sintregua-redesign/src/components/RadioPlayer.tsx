@@ -22,6 +22,13 @@ export default function RadioPlayer() {
   const [showVolumeSlider, setShowVolumeSlider] = useState(false);
   const [isIOS, setIsIOS] = useState(false);
   const [countdown, setCountdown] = useState(0);
+  const [hasPlayed, setHasPlayed] = useState(false);
+
+  // El aro que señala el botón desaparece la primera vez que suena la radio
+  useEffect(() => {
+    if (isPlaying) setHasPlayed(true);
+  }, [isPlaying]);
+  const showPlayHint = !hasPlayed && !isPlaying && !isLoading;
 
   // Detectar iOS al montar
   useEffect(() => {
@@ -67,55 +74,60 @@ export default function RadioPlayer() {
         <div className="container mx-auto px-3 sm:px-4 py-2.5 sm:py-3">
           <div className="flex items-center justify-between gap-1.5 sm:gap-4">
 
-            {/* Sello de la emisora, con un halo cuando está sonando */}
-            <div className="relative shrink-0 hidden min-[390px]:block" aria-hidden="true">
+            {/* Sello de la emisora: también arranca la radio. Halo cuando está sonando */}
+            <button
+              type="button"
+              onClick={togglePlay}
+              disabled={isLoading}
+              tabIndex={-1}
+              aria-hidden="true"
+              className="relative shrink-0 hidden min-[390px]:block"
+            >
               <span className={`absolute inset-1 rounded-xl bg-levante-dorado transition-opacity duration-300 ${isPlaying ? 'animate-ping opacity-40' : 'opacity-0'}`} />
               <SealMark className="relative w-9 h-9 sm:w-11 sm:h-11" />
-            </div>
+            </button>
 
-            {/* Botón Play/Pause */}
+            {/* Botón Escuchar / En directo: la palabra va dentro del botón */}
             <button
               onClick={togglePlay}
               disabled={isLoading}
               aria-label={isPlaying ? "Pausar radio" : "Reproducir radio"}
-              className="flex items-center justify-center w-11 h-11 sm:w-14 sm:h-14 bg-levante-granate hover:bg-levante-granate-light rounded-full shadow-glow-granate transition-colors disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
+              className="relative flex items-center justify-center gap-2 h-11 sm:h-12 min-w-[9.75rem] px-4 bg-levante-granate hover:bg-levante-granate-light rounded-full shadow-glow-granate transition-colors disabled:opacity-50 disabled:cursor-not-allowed shrink-0 text-white font-display font-bold text-base tracking-[0.02em] whitespace-nowrap"
             >
+              {/* Aro que late hasta la primera vez que suena */}
+              {showPlayHint && (
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute rounded-full border-2 border-levante-dorado-light animate-play-ring motion-reduce:hidden"
+                />
+              )}
               {isLoading ? (
-                <svg className="w-5 h-5 sm:w-6 sm:h-6 animate-spin text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <svg className="w-5 h-5 shrink-0 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                   <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                   <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                 </svg>
               ) : isPlaying ? (
-                <svg className="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                <svg className="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z" />
                 </svg>
               ) : (
-                <svg className="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                <svg className="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M8 5v14l11-7z" />
                 </svg>
               )}
+              <span>
+                {isLoading
+                  ? loadingState === 'reconnecting' ? "Volviendo…" : "Cargando…"
+                  : isPlaying ? "En directo" : "Escuchar"}
+              </span>
+              {isPlaying && !isLoading && (
+                <span className="w-2 h-2 rounded-full shrink-0 bg-levante-dorado-light animate-pulse" />
+              )}
             </button>
 
-            {/* Nombre y estado: siempre visibles, también en móvil */}
+            {/* Nombre de la emisora: solo donde sobra sitio */}
             <div className="flex-1 min-w-0">
-              <p className="text-white font-display font-bold text-[13px] sm:text-sm leading-tight truncate">Sin Tregua Radio</p>
-              {isLoading && loadingState === 'reconnecting' ? (
-                <p className="text-levante-dorado text-xs truncate animate-pulse">
-                  Volviendo al directo...
-                </p>
-              ) : (
-                <p className="flex items-center gap-1.5 text-white/70 text-xs truncate">
-                  <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${isPlaying ? 'bg-levante-dorado-light animate-pulse' : 'bg-white/40'}`} />
-                  {isPlaying ? (
-                    "En directo"
-                  ) : (
-                    <>
-                      <span className="sm:hidden truncate">Toca para escuchar</span>
-                      <span className="hidden sm:inline truncate">Haz clic para escuchar</span>
-                    </>
-                  )}
-                </p>
-              )}
+              <p className="hidden sm:block text-white font-display font-bold text-sm leading-tight truncate">Sin Tregua Radio</p>
             </div>
 
             {/* Control de Retardo */}

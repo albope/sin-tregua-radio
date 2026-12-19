@@ -116,6 +116,7 @@ const config: Config = {
         "pulse-soft": "pulseSoft 3s ease-in-out infinite",
         "shimmer": "shimmer 2s linear infinite",
         "float": "float 6s ease-in-out infinite",
+        "play-ring": "playRing 1.8s ease-out infinite",
       },
       keyframes: {
         fadeIn: {
@@ -141,6 +142,10 @@ const config: Config = {
         float: {
           "0%, 100%": { transform: "translateY(0)" },
           "50%": { transform: "translateY(-10px)" },
+        },
+        playRing: {
+          "0%": { inset: "-3px", opacity: "0.9" },
+          "100%": { inset: "-9px", opacity: "0" },
         },
       },
       transitionTimingFunction: {
