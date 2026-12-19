@@ -3,7 +3,8 @@ const fs = require('fs');
 const path = require('path');
 
 /**
- * Genera los iconos de la PWA y de la pestaña a partir del sello ST.
+ * Genera los iconos de la PWA y de la pestaña a partir del sello ST, y las
+ * imágenes de arranque del iPhone (public/splash).
  *
  * El dibujo es el mismo que el del componente src/components/BrandLogo.tsx:
  * retícula de 48 × 48, corte azulgrana con inclinación 1/8 y las iniciales
@@ -55,6 +56,18 @@ const MASKABLE = svg(48,
 
 const publicDir = path.join(__dirname, 'public');
 const iconsDir = path.join(publicDir, 'icons');
+const splashDir = path.join(publicDir, 'splash');
+
+// Imagen de arranque del iPhone: el mismo primer fotograma que dibuja
+// src/components/SplashScreen.tsx (sello al 26 % del ancho, centrado, sobre azul oscuro).
+const iosScreens = require('./src/lib/iosSplashScreens.json');
+const SPLASH_SEAL = 0.26;
+const splashSvg = (w, h) => {
+  const s = w * SPLASH_SEAL;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">` +
+    `<rect width="${w}" height="${h}" fill="${AZUL_OSCURO}"/>` +
+    `<g transform="translate(${(w - s) / 2} ${(h - s) / 2}) scale(${s / 48})">${SEAL_BODY}</g></svg>`;
+};
 
 const icons = [
   { file: 'icons/icon-72x72.png', size: 72, source: APP },
@@ -119,6 +132,17 @@ async function generateIcons() {
     ])
   );
   console.log('Generado: favicon.ico (16 y 32 px)');
+
+  fs.mkdirSync(splashDir, { recursive: true });
+  for (const { width, height, ratio } of iosScreens) {
+    const w = width * ratio;
+    const h = height * ratio;
+    const file = `splash/iphone-${w}x${h}.png`;
+    await sharp(Buffer.from(splashSvg(w, h)))
+      .png({ compressionLevel: 9, palette: true })
+      .toFile(path.join(publicDir, file));
+    console.log(`Generado: ${file}`);
+  }
 
   // Copia vectorial del icono de app, como referencia
   fs.writeFileSync(path.join(__dirname, 'logo-pwa.svg'), APP + '\n');

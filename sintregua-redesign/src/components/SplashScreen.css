@@ -1,0 +1,186 @@
+/*
+ * Pantalla de arranque de la app instalada.
+ *
+ * El sistema enseña una imagen fija (azul oscuro con el sello en el centro) y
+ * esta capa empieza dibujando lo mismo, para que no se note el relevo. Solo
+ * aparece con la app abierta desde su icono, una vez por apertura.
+ *
+ * Todo el movimiento va con transform y opacity: lo lleva el compositor y no
+ * se entrecorta aunque la página esté arrancando.
+ */
+
+.st-splash {
+  display: none;
+}
+
+@media (display-mode: standalone) {
+  html:not([data-splash="done"]) .st-splash {
+    /* Unidad de medida: 1 % del lado corto, con tope para tabletas y escritorio */
+    --u: min(1vmin, 5px);
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    overflow: hidden;
+    animation: st-splash-end 0.01s linear 2.4s forwards;
+  }
+}
+
+.st-splash__base {
+  position: absolute;
+  inset: 0;
+  background: #003366;
+  animation: st-splash-hide 0.1s linear 1s forwards;
+}
+
+/* Campo azulgrana que sale del sello hasta llenar la pantalla */
+.st-splash__field {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 146vmax;
+  height: 146vmax;
+  margin: -73vmax 0 0 -73vmax;
+  border-radius: 50%;
+  overflow: hidden;
+  transform: scale(0);
+  animation: st-splash-open 0.6s cubic-bezier(0.7, 0, 0.2, 1) 0.3s forwards;
+}
+
+/* Las dos mitades se tocan en el corte del sello: inclinación 1/8 (7,125°) por el centro */
+.st-splash__half {
+  position: absolute;
+  top: -10%;
+  width: 60%;
+  height: 120%;
+}
+
+.st-splash__half--blue {
+  right: calc(50% - 0.5px);
+  background: #004d98;
+  transform-origin: calc(100% - 0.5px) 50%;
+  transform: rotate(7.125deg);
+  animation: st-splash-left 0.65s cubic-bezier(0.7, 0, 0.2, 1) 1.75s forwards;
+}
+
+.st-splash__half--garnet {
+  left: 50%;
+  background: #a50044;
+  transform-origin: 0 50%;
+  transform: rotate(7.125deg);
+  animation: st-splash-right 0.65s cubic-bezier(0.7, 0, 0.2, 1) 1.75s forwards;
+}
+
+.st-splash__seal {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(26 * var(--u));
+  height: calc(26 * var(--u));
+  margin: calc(-13 * var(--u)) 0 0 calc(-13 * var(--u));
+  animation:
+    st-splash-pulse 0.5s ease-out 0.3s,
+    st-splash-out 0.22s ease-in 1.53s forwards;
+}
+
+/* Cuando el campo ya llena la pantalla, el del sello sobra: quedan el filo y las iniciales */
+.st-splash__seal-field {
+  animation: st-splash-hide 0.12s linear 0.9s forwards;
+}
+
+/* «SIN TREGUA / RADIO» en trazados de Barlow, para no depender de que cargue la fuente */
+.st-splash__word {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 19.68 * var(--u));
+  width: calc(46.44 * var(--u));
+  height: calc(11.82 * var(--u));
+  margin-left: calc(-23.22 * var(--u));
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46.44 11.82'%3E%3Cpath fill='%23fff' d='M.21 4.07V3.95Q.21 3.89 .24 3.86Q.28 3.82 .34 3.82H1.64Q1.7 3.82 1.73 3.86Q1.76 3.89 1.76 3.95V4Q1.76 4.23 2.01 4.41Q2.26 4.59 2.67 4.59Q2.98 4.59 3.12 4.46Q3.25 4.33 3.25 4.17Q3.25 3.99 3.08 3.9Q2.91 3.81 2.47 3.67L2.23 3.6Q1.39 3.35 .83 2.93Q.27 2.51 .27 1.71Q.27 1.18 .55 .78Q.84 .37 1.34 .15Q1.84 -.07 2.46 -.07Q3.12 -.07 3.65 .18Q4.18 .42 4.49 .87Q4.8 1.31 4.8 1.88V1.96Q4.8 2.02 4.76 2.05Q4.73 2.08 4.67 2.08H3.37Q3.31 2.08 3.28 2.05Q3.24 2.02 3.24 1.96V1.95Q3.24 1.7 3.02 1.49Q2.79 1.29 2.4 1.29Q2.13 1.29 1.98 1.39Q1.82 1.5 1.82 1.7Q1.82 1.85 1.94 1.95Q2.05 2.06 2.28 2.15Q2.52 2.25 3.01 2.4Q3.07 2.43 3.6 2.58Q4.12 2.74 4.48 3.15Q4.83 3.55 4.83 4.13Q4.83 4.7 4.54 5.1Q4.26 5.51 3.75 5.73Q3.23 5.95 2.55 5.95Q1.85 5.95 1.32 5.72Q.79 5.49 .5 5.06Q.21 4.63 .21 4.07ZM5.49 5.75V.13Q5.49 .07 5.52 .03Q5.55 0 5.61 0H6.94Q7 0 7.03 .03Q7.06 .07 7.06 .13V5.75Q7.06 5.81 7.03 5.85Q7 5.88 6.94 5.88H5.61Q5.55 5.88 5.52 5.85Q5.49 5.81 5.49 5.75ZM11.24 0H12.57Q12.63 0 12.66 .03Q12.69 .07 12.69 .13V5.75Q12.69 5.81 12.66 5.85Q12.63 5.88 12.57 5.88H11.3Q11.2 5.88 11.15 5.8L9.43 2.94Q9.42 2.91 9.4 2.92Q9.38 2.92 9.38 2.96L9.4 5.75Q9.4 5.81 9.37 5.85Q9.33 5.88 9.27 5.88H7.95Q7.89 5.88 7.85 5.85Q7.82 5.81 7.82 5.75V.13Q7.82 .07 7.85 .03Q7.89 0 7.95 0H9.21Q9.32 0 9.37 .08L11.07 2.94Q11.09 2.97 11.1 2.96Q11.12 2.96 11.12 2.92L11.11 .13Q11.11 .07 11.15 .03Q11.18 0 11.24 0ZM19.75 .13V1.23Q19.75 1.29 19.71 1.33Q19.68 1.36 19.62 1.36H18.21Q18.17 1.36 18.17 1.4V5.75Q18.17 5.81 18.14 5.85Q18.1 5.88 18.04 5.88H16.72Q16.66 5.88 16.62 5.85Q16.59 5.81 16.59 5.75V1.4Q16.59 1.36 16.55 1.36H15.18Q15.12 1.36 15.09 1.33Q15.05 1.29 15.05 1.23V.13Q15.05 .07 15.09 .03Q15.12 0 15.18 0H19.62Q19.68 0 19.71 .03Q19.75 .07 19.75 .13ZM23.28 5.79 22.35 3.65Q22.34 3.62 22.3 3.62H21.95Q21.91 3.62 21.91 3.66V5.75Q21.91 5.81 21.87 5.85Q21.84 5.88 21.78 5.88H20.45Q20.4 5.88 20.36 5.85Q20.33 5.81 20.33 5.75V.13Q20.33 .07 20.36 .03Q20.4 0 20.45 0H23Q23.57 0 24 .24Q24.44 .47 24.68 .89Q24.91 1.32 24.91 1.87Q24.91 2.43 24.64 2.84Q24.37 3.26 23.89 3.45Q23.85 3.47 23.86 3.51L24.93 5.73Q24.95 5.78 24.95 5.79Q24.95 5.83 24.91 5.85Q24.88 5.88 24.83 5.88H23.42Q23.31 5.88 23.28 5.79ZM21.91 1.39V2.38Q21.91 2.42 21.95 2.42H22.74Q23.01 2.42 23.18 2.27Q23.34 2.13 23.34 1.89Q23.34 1.65 23.18 1.5Q23.01 1.35 22.74 1.35H21.95Q21.91 1.35 21.91 1.39ZM29.73 1.35H27.22Q27.17 1.35 27.17 1.39V2.18Q27.17 2.23 27.22 2.23H28.77Q28.83 2.23 28.86 2.26Q28.9 2.29 28.9 2.35V3.44Q28.9 3.5 28.86 3.54Q28.83 3.57 28.77 3.57H27.22Q27.17 3.57 27.17 3.61V4.49Q27.17 4.53 27.22 4.53H29.73Q29.79 4.53 29.82 4.56Q29.85 4.59 29.85 4.65V5.75Q29.85 5.81 29.82 5.85Q29.79 5.88 29.73 5.88H25.72Q25.66 5.88 25.63 5.85Q25.59 5.81 25.59 5.75V.13Q25.59 .07 25.63 .03Q25.66 0 25.72 0H29.73Q29.79 0 29.82 .03Q29.85 .07 29.85 .13V1.23Q29.85 1.29 29.82 1.32Q29.79 1.35 29.73 1.35ZM30.41 3.73V2.14Q30.41 1.49 30.7 .99Q30.99 .49 31.51 .21Q32.04 -.07 32.73 -.07Q33.4 -.07 33.93 .2Q34.46 .46 34.75 .92Q35.04 1.37 35.04 1.91V1.92Q35.04 1.97 35 2.01Q34.97 2.04 34.91 2.04H33.59Q33.47 2.04 33.47 1.97Q33.47 1.69 33.27 1.49Q33.07 1.29 32.73 1.29Q32.39 1.29 32.19 1.51Q31.99 1.73 31.99 2.1V3.78Q31.99 4.14 32.22 4.37Q32.45 4.59 32.79 4.59Q33.1 4.59 33.3 4.42Q33.5 4.25 33.5 3.95V3.84Q33.5 3.8 33.46 3.8H32.72Q32.66 3.8 32.63 3.76Q32.59 3.73 32.59 3.67V2.66Q32.59 2.6 32.63 2.57Q32.66 2.54 32.72 2.54H34.91Q34.97 2.54 35 2.57Q35.04 2.6 35.04 2.66V3.81Q35.04 4.44 34.75 4.92Q34.46 5.41 33.93 5.68Q33.41 5.95 32.73 5.95Q32.04 5.95 31.51 5.67Q30.99 5.39 30.7 4.89Q30.41 4.38 30.41 3.73ZM35.68 3.84V.13Q35.68 .07 35.72 .03Q35.75 0 35.81 0H37.14Q37.2 0 37.23 .03Q37.26 .07 37.26 .13V3.84Q37.26 4.18 37.46 4.39Q37.66 4.59 37.98 4.59Q38.3 4.59 38.5 4.38Q38.7 4.17 38.7 3.84V.13Q38.7 .07 38.73 .03Q38.77 0 38.82 0H40.15Q40.21 0 40.24 .03Q40.28 .07 40.28 .13V3.84Q40.28 4.47 39.99 4.95Q39.71 5.43 39.19 5.69Q38.67 5.95 37.98 5.95Q37.3 5.95 36.78 5.69Q36.25 5.43 35.97 4.95Q35.68 4.47 35.68 3.84ZM44.56 5.77 44.38 5.12Q44.36 5.08 44.34 5.08H42.55Q42.53 5.08 42.51 5.12L42.33 5.77Q42.3 5.88 42.18 5.88H40.75Q40.6 5.88 40.64 5.74L42.41 .1Q42.45 0 42.55 0H44.34Q44.44 0 44.48 .1L46.25 5.74Q46.26 5.75 46.26 5.79Q46.26 5.88 46.14 5.88H44.7Q44.59 5.88 44.56 5.77ZM42.92 3.87H43.97Q44.02 3.87 44 3.82L43.46 1.94Q43.45 1.92 43.44 1.92Q43.42 1.92 43.41 1.94L42.88 3.82Q42.87 3.87 42.92 3.87Z'/%3E%3Cpath fill='%23d4b87a' d='M16.78 11.78 16.28 10.68Q16.27 10.66 16.26 10.66H15.89Q15.87 10.66 15.87 10.68V11.77Q15.87 11.79 15.85 11.81Q15.84 11.82 15.82 11.82H15.35Q15.33 11.82 15.32 11.81Q15.3 11.79 15.3 11.77V9.07Q15.3 9.05 15.32 9.03Q15.33 9.02 15.35 9.02H16.49Q16.75 9.02 16.94 9.12Q17.14 9.23 17.24 9.42Q17.35 9.61 17.35 9.86Q17.35 10.14 17.21 10.33Q17.08 10.52 16.83 10.6Q16.81 10.61 16.82 10.63L17.37 11.76Q17.37 11.78 17.37 11.79Q17.37 11.82 17.33 11.82H16.84Q16.8 11.82 16.78 11.78ZM15.87 9.52V10.21Q15.87 10.23 15.89 10.23H16.41Q16.58 10.23 16.68 10.13Q16.79 10.03 16.79 9.87Q16.79 9.71 16.68 9.61Q16.58 9.5 16.41 9.5H15.89Q15.87 9.5 15.87 9.52ZM20.83 11.78 20.71 11.39Q20.7 11.37 20.69 11.37H19.7Q19.69 11.37 19.68 11.39L19.57 11.78Q19.55 11.82 19.51 11.82H19.01Q18.98 11.82 18.97 11.81Q18.96 11.79 18.97 11.76L19.83 9.06Q19.84 9.02 19.88 9.02H20.51Q20.55 9.02 20.56 9.06L21.43 11.76Q21.43 11.77 21.43 11.78Q21.43 11.82 21.39 11.82H20.88Q20.84 11.82 20.83 11.78ZM19.84 10.94H20.55Q20.57 10.94 20.56 10.91L20.2 9.72Q20.2 9.71 20.19 9.71Q20.18 9.71 20.18 9.72L19.83 10.91Q19.82 10.94 19.84 10.94ZM23.06 11.77V9.07Q23.06 9.05 23.08 9.03Q23.09 9.02 23.11 9.02H24.11Q24.41 9.02 24.64 9.13Q24.86 9.23 24.99 9.42Q25.11 9.62 25.11 9.87V10.97Q25.11 11.22 24.99 11.42Q24.86 11.61 24.64 11.71Q24.41 11.82 24.11 11.82H23.11Q23.09 11.82 23.08 11.81Q23.06 11.79 23.06 11.77ZM23.65 11.34H24.13Q24.31 11.34 24.43 11.21Q24.54 11.09 24.55 10.88V9.96Q24.55 9.75 24.43 9.63Q24.32 9.5 24.13 9.5H23.65Q23.63 9.5 23.63 9.52V11.32Q23.63 11.34 23.65 11.34ZM26.81 11.77V9.07Q26.81 9.05 26.83 9.03Q26.84 9.02 26.86 9.02H27.33Q27.35 9.02 27.36 9.03Q27.38 9.05 27.38 9.07V11.77Q27.38 11.79 27.36 11.81Q27.35 11.82 27.33 11.82H26.86Q26.84 11.82 26.83 11.81Q26.81 11.79 26.81 11.77ZM29.09 10.85V9.99Q29.09 9.7 29.22 9.47Q29.35 9.24 29.59 9.11Q29.83 8.99 30.14 8.99Q30.46 8.99 30.7 9.11Q30.93 9.24 31.07 9.47Q31.2 9.7 31.2 9.99V10.85Q31.2 11.15 31.07 11.38Q30.93 11.61 30.7 11.74Q30.46 11.86 30.14 11.86Q29.83 11.86 29.59 11.74Q29.35 11.61 29.22 11.38Q29.09 11.15 29.09 10.85ZM30.63 10.87V9.99Q30.63 9.76 30.5 9.61Q30.37 9.47 30.14 9.47Q29.92 9.47 29.79 9.61Q29.65 9.76 29.65 9.99V10.87Q29.65 11.1 29.79 11.24Q29.92 11.38 30.14 11.38Q30.36 11.38 30.5 11.24Q30.63 11.1 30.63 10.87Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  opacity: 0;
+  animation:
+    st-splash-rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) 0.8s forwards,
+    st-splash-out 0.22s ease-in 1.53s forwards;
+}
+
+@keyframes st-splash-open {
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes st-splash-pulse {
+  40% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes st-splash-rise {
+  from {
+    opacity: 0;
+    transform: translateY(calc(4 * var(--u)));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes st-splash-out {
+  to {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+@keyframes st-splash-hide {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes st-splash-left {
+  to {
+    transform: translateX(calc(-50vw - 8vh)) rotate(7.125deg);
+  }
+}
+
+@keyframes st-splash-right {
+  to {
+    transform: translateX(calc(50vw + 8vh)) rotate(7.125deg);
+  }
+}
+
+@keyframes st-splash-end {
+  to {
+    visibility: hidden;
+  }
+}
+
+@keyframes st-splash-fade {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* Con «reducir movimiento» activado: el sello sobre azul y un fundido */
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-splash="done"]) .st-splash {
+    animation: st-splash-fade 0.4s ease 0.6s forwards;
+  }
+
+  .st-splash__base,
+  .st-splash__seal,
+  .st-splash__seal-field {
+    animation: none;
+  }
+
+  .st-splash__field,
+  .st-splash__word {
+    display: none;
+  }
+}

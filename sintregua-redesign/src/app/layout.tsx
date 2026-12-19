@@ -6,6 +6,9 @@ import { RadioPlayerProvider } from "@/contexts/RadioPlayerContext";
 import RadioPlayer from "@/components/RadioPlayer";
 import PWAInstallBanner from "@/components/PWAInstallBanner";
 import InstallAppToast from "@/components/InstallAppToast";
+import SplashScreen from "@/components/SplashScreen";
+import { splashGuardScript } from "@/lib/splash";
+import iosSplashScreens from "@/lib/iosSplashScreens.json";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -108,6 +111,8 @@ export default function RootLayout({
     <html
       lang="es"
       className={`${inter.variable} ${barlow.variable} ${playfair.variable}`}
+      // El script de arranque puede añadir data-splash antes de la hidratación
+      suppressHydrationWarning
     >
       <head>
         {/* Meta tags PWA */}
@@ -134,8 +139,22 @@ export default function RootLayout({
 
         {/* Apple Touch Icon */}
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+        {/* Imagen de arranque del iPhone: una por tamaño de pantalla */}
+        {iosSplashScreens.map(({ width, height, ratio }) => (
+          <link
+            key={`${width}x${height}@${ratio}`}
+            rel="apple-touch-startup-image"
+            media={`(device-width: ${width}px) and (device-height: ${height}px) and (-webkit-device-pixel-ratio: ${ratio}) and (orientation: portrait)`}
+            href={`/splash/iphone-${width * ratio}x${height * ratio}.png`}
+          />
+        ))}
+
+        {/* La animación de arranque solo sale una vez por apertura de la app */}
+        <script dangerouslySetInnerHTML={{ __html: splashGuardScript }} />
       </head>
       <body className="font-body antialiased bg-neutral-cream text-neutral-dark">
+        <SplashScreen />
         <RadioPlayerProvider>
           {children}
           <RadioPlayer />

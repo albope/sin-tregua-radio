@@ -3,6 +3,8 @@ const withPWA = require('next-pwa')({
   disable: process.env.NODE_ENV === 'development',
   register: true,
   skipWaiting: true,
+  // Las imágenes de arranque del iPhone las pide el sistema; no hace falta precargarlas
+  publicExcludes: ['!noprecache/**/*', '!splash/**/*'],
   runtimeCaching: [
     // Fuentes de Google
     {
