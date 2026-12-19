@@ -3,6 +3,7 @@
 export interface PatreonStats {
   totalMembers: number;
   paidMembers: number;
+  // Momento en que se obtuvo el dato de Patreon (no el de la petición)
   lastUpdated: string;
 }
 
@@ -10,16 +11,6 @@ export interface PatreonApiResponse {
   success: boolean;
   data: PatreonStats | null;
   error?: string;
-  cached?: boolean;
-}
-
-export interface PatreonBootstrapData {
-  campaign: {
-    data: {
-      attributes: {
-        patron_count: number;
-        paid_member_count: number;
-      };
-    };
-  };
+  // "patreon": dato obtenido de Patreon; "override": variables de entorno
+  source?: "patreon" | "override";
 }

@@ -1,23 +1,14 @@
 import { NextResponse } from "next/server";
-import { extractPatreonStats } from "@/lib/utils/patreon-scraper";
+import { unstable_cache } from "next/cache";
+import { PATREON_CONFIG } from "@/lib/constants";
+import { extractPatreonStats } from "@/lib/utils/patreon-stats";
 import { PatreonStats, PatreonApiResponse } from "@/lib/types/patreon";
 
-// Forzar ruta dinámica (usa request.url)
+// La respuesta se calcula en cada petición; lo que se cachea es el dato de Patreon
 export const dynamic = "force-dynamic";
 
-// Configuración
-const PATREON_URL = "https://www.patreon.com/c/sintregua/about";
-const CACHE_TTL = 10 * 60 * 1000; // 10 minutos
-const FETCH_TIMEOUT = 10000; // 10 segundos
-
-// Caché en memoria
-interface CacheEntry {
-  data: PatreonStats;
-  timestamp: number;
-  expiresAt: number;
-}
-
-let cache: CacheEntry | null = null;
+// Momento del último fallo en esta instancia, para no insistir contra Patreon
+let lastFailureAt = 0;
 
 /**
  * Verifica si hay un override manual en variables de entorno
@@ -34,8 +25,6 @@ function getEnvOverride(): PatreonStats | null {
 
   if (isNaN(total) || isNaN(paid)) return null;
 
-  console.log("[Patreon] Usando override de variables de entorno:", { total, paid });
-
   return {
     totalMembers: total,
     paidMembers: paid,
@@ -44,170 +33,80 @@ function getEnvOverride(): PatreonStats | null {
 }
 
 /**
- * Obtiene las estadísticas de Patreon desde la caché o haciendo fetch
+ * Pide las estadísticas a Patreon. Lanza un error si no se obtienen datos
+ * válidos, para que un fallo nunca sustituya al último dato bueno en caché.
  */
-async function getPatreonStats(forceRefresh = false): Promise<PatreonStats | null> {
-  // Si hay caché válida y no se fuerza refresh, devolverla
-  if (cache && Date.now() < cache.expiresAt && !forceRefresh) {
-    console.log("[Patreon] Devolviendo datos desde caché");
-    return cache.data;
+async function fetchPatreonStats(): Promise<PatreonStats> {
+  if (Date.now() - lastFailureAt < PATREON_CONFIG.retryAfterFailure) {
+    throw new Error("Reintento pospuesto tras un fallo reciente");
   }
 
-  // Fetch de datos frescos
   try {
-    console.log("[Patreon] Haciendo fetch de datos frescos...");
-
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), FETCH_TIMEOUT);
-
-    const response = await fetch(PATREON_URL, {
-      signal: controller.signal,
+    const response = await fetch(PATREON_CONFIG.apiUrl, {
       cache: "no-store",
+      signal: AbortSignal.timeout(PATREON_CONFIG.fetchTimeout),
       headers: {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8",
-        "Accept-Language": "es-ES,es;q=0.9,en;q=0.8",
-        "Cache-Control": "no-cache, no-store, must-revalidate",
-        "Pragma": "no-cache",
-        "Sec-Ch-Ua": '"Google Chrome";v="131", "Chromium";v="131", "Not_A Brand";v="24"',
-        "Sec-Ch-Ua-Mobile": "?0",
-        "Sec-Ch-Ua-Platform": '"Windows"',
-        "Sec-Fetch-Dest": "document",
-        "Sec-Fetch-Mode": "navigate",
-        "Sec-Fetch-Site": "none",
-        "Sec-Fetch-User": "?1",
-        "Upgrade-Insecure-Requests": "1",
+        "User-Agent": PATREON_CONFIG.userAgent,
+        Accept: "application/vnd.api+json, application/json",
       },
     });
 
-    clearTimeout(timeoutId);
-
     if (!response.ok) {
-      console.error(`[Patreon] Error HTTP: ${response.status}`);
-      // Si hay caché antigua, usarla aunque esté expirada
-      if (cache) {
-        console.warn("[Patreon] Usando caché expirada debido a error HTTP");
-        return cache.data;
-      }
-      return null;
+      throw new Error(`Patreon respondió HTTP ${response.status}`);
     }
 
-    const html = await response.text();
-
-    // Log para debug: buscar los valores en el HTML recibido
-    const patronCountMatch = html.match(/"patron_count"\s*:\s*(\d+)/);
-    const paidMemberMatch = html.match(/"paid_member_count"\s*:\s*(\d+)/);
-    console.log("[Patreon] Valores encontrados en HTML - patron_count:", patronCountMatch?.[1], "paid_member_count:", paidMemberMatch?.[1]);
-
-    const stats = extractPatreonStats(html);
-
-    if (stats) {
-      // Actualizar caché
-      cache = {
-        data: stats,
-        timestamp: Date.now(),
-        expiresAt: Date.now() + CACHE_TTL,
-      };
-      console.log("[Patreon] Datos actualizados:", stats);
-      return stats;
-    } else {
-      console.error("[Patreon] No se pudieron extraer los datos del HTML");
-      // Si hay caché antigua, usarla
-      if (cache) {
-        console.warn("[Patreon] Usando caché expirada debido a error de parsing");
-        return cache.data;
-      }
-      return null;
-    }
-  } catch (error: any) {
-    if (error.name === "AbortError") {
-      console.error("[Patreon] Timeout al hacer fetch");
-    } else {
-      console.error("[Patreon] Error al hacer fetch:", error.message);
+    const stats = extractPatreonStats(await response.json());
+    if (!stats) {
+      throw new Error("La respuesta de Patreon no trae datos de campaña válidos");
     }
 
-    // Si hay caché, usarla aunque esté expirada
-    if (cache) {
-      console.warn("[Patreon] Usando caché expirada debido a error de red");
-      return cache.data;
-    }
-
-    return null;
+    return stats;
+  } catch (error) {
+    lastFailureAt = Date.now();
+    throw error;
   }
 }
+
+/**
+ * Caché persistente de Next (Data Cache en Vercel): sobrevive a los arranques
+ * en frío. Pasado el plazo sigue devolviendo el último dato bueno mientras
+ * refresca en segundo plano, y lo conserva si el refresco falla.
+ */
+const getCachedPatreonStats = unstable_cache(fetchPatreonStats, ["patreon-stats"], {
+  revalidate: PATREON_CONFIG.revalidateSeconds,
+});
 
 /**
  * GET /api/patreon-stats
  * Devuelve las estadísticas de miembros de Patreon
  */
-export async function GET(request: Request) {
+export async function GET() {
+  // El override manual por variables de entorno tiene prioridad
+  const envOverride = getEnvOverride();
+  if (envOverride) {
+    const response: PatreonApiResponse = {
+      success: true,
+      data: envOverride,
+      source: "override",
+    };
+    return NextResponse.json(response);
+  }
+
   try {
-    // Verificar parámetros
-    const { searchParams } = new URL(request.url);
-    const forceRefresh = searchParams.get("force") === "true";
-    const debug = searchParams.get("debug") === "true";
-
-    // Primero verificar si hay un override en variables de entorno
-    const envOverride = getEnvOverride();
-    if (envOverride) {
-      const response: PatreonApiResponse & { manual?: boolean; debug?: object } = {
-        success: true,
-        data: envOverride,
-        cached: false,
-        manual: true,
-      };
-
-      if (debug) {
-        response.debug = {
-          source: "environment_variables",
-          PATREON_OVERRIDE_TOTAL: process.env.PATREON_OVERRIDE_TOTAL,
-          PATREON_OVERRIDE_PAID: process.env.PATREON_OVERRIDE_PAID,
-        };
-      }
-
-      return NextResponse.json(response);
-    }
-
-    // Si no hay override, usar scraping normal
-    const stats = await getPatreonStats(forceRefresh);
-
-    if (stats) {
-      const response: PatreonApiResponse & { debug?: object } = {
-        success: true,
-        data: stats,
-        cached: cache !== null && Date.now() < cache.expiresAt && !forceRefresh,
-      };
-
-      // Añadir info de debug si se solicita
-      if (debug && cache) {
-        response.debug = {
-          source: "scraping",
-          cacheTimestamp: new Date(cache.timestamp).toISOString(),
-          cacheExpiresAt: new Date(cache.expiresAt).toISOString(),
-          serverTime: new Date().toISOString(),
-          forceRefreshUsed: forceRefresh,
-        };
-      }
-
-      return NextResponse.json(response);
-    } else {
-      const response: PatreonApiResponse = {
-        success: false,
-        data: null,
-        error: "No se pudieron obtener las estadísticas de Patreon",
-      };
-
-      return NextResponse.json(response, { status: 503 });
-    }
+    const response: PatreonApiResponse = {
+      success: true,
+      data: await getCachedPatreonStats(),
+      source: "patreon",
+    };
+    return NextResponse.json(response);
   } catch (error: any) {
-    console.error("[Patreon] Error inesperado en API route:", error);
+    console.error("[Patreon] No se pudieron obtener las estadísticas:", error?.message ?? error);
 
     const response: PatreonApiResponse = {
       success: false,
       data: null,
-      error: "Error interno del servidor",
+      error: "No se pudieron obtener las estadísticas de Patreon",
     };
-
-    return NextResponse.json(response, { status: 500 });
+    return NextResponse.json(response, { status: 503 });
   }
 }

@@ -78,8 +78,11 @@ export const SOCIAL_LINKS = {
 
 // Configuración de Patreon
 export const PATREON_CONFIG = {
-  publicUrl: "https://www.patreon.com/c/sintregua/about",
-  cacheTTL: 10 * 60 * 1000, // 10 minutos
+  // Endpoint JSON público (no documentado) que usa la propia web de Patreon
+  apiUrl: "https://www.patreon.com/api/users?filter%5Bvanity%5D=sintregua&include=campaign",
+  userAgent: "Mozilla/5.0 (compatible; SinTreguaWeb/1.0; +https://sintregua.es)",
+  revalidateSeconds: 3 * 60 * 60, // refrescar el dato cada 3 horas
+  retryAfterFailure: 10 * 60 * 1000, // tras un fallo, esperar 10 minutos
   fetchTimeout: 10000, // 10 segundos
 };
 

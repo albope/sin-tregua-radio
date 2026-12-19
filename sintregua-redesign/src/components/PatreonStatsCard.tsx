@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { PatreonApiResponse } from "@/lib/types/patreon";
-import { formatPatreonNumber } from "@/lib/utils/patreon-scraper";
+import { formatPatreonNumber } from "@/lib/utils/patreon-stats";
 import { SOCIAL_LINKS } from "@/lib/constants";
 
 // Componente helper para animación count-up
