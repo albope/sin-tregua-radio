@@ -42,15 +42,9 @@ export default function HomePage() {
 function AboutSection() {
   return (
     <section className="py-20 lg:py-28 bg-white relative overflow-hidden">
-      {/* Decoración de fondo */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-levante-azul/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-levante-granate/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
-
       <div className="relative max-w-5xl mx-auto px-6 lg:px-8">
         <div className="text-center mb-16">
-          <span className="inline-block px-4 py-2 bg-levante-azul/10 text-levante-azul text-xs font-bold uppercase tracking-wider rounded-full mb-4">
-            Acerca de
-          </span>
+          <span className="eyebrow eyebrow-center mb-4">Acerca de</span>
           <h2 className="font-display font-black text-hero-md text-neutral-dark mb-6">
             El programa con más <span className="text-levante-granate">sentimiento</span>
           </h2>
@@ -88,7 +82,7 @@ function AboutSection() {
           {/* Galería */}
           <Link
             href="/galeria"
-            className="group p-8 bg-neutral-offwhite rounded-2xl hover:shadow-card-hover transition-all duration-300 hover:-translate-y-1 border border-neutral-light"
+            className="group p-8 bg-white rounded-2xl shadow-card hover:shadow-card-hover transition-all duration-300 hover:-translate-y-1 border border-neutral-light"
           >
             <div className="w-14 h-14 bg-levante-granate/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-levante-granate/20 transition-colors">
               <svg className="w-7 h-7 text-levante-granate" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -157,9 +151,7 @@ function GalleryPreview() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-12">
           <div>
-            <span className="inline-block px-3 py-1 bg-levante-granate/10 text-levante-granate text-xs font-bold uppercase tracking-wider rounded-full mb-4">
-              Galería
-            </span>
+            <span className="eyebrow mb-4">Galería</span>
             <h2 className="font-display font-black text-headline text-neutral-dark">
               Un paseo histórico
             </h2>

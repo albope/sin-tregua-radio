@@ -108,6 +108,18 @@
     @apply scale-x-100;
   }
 
+  /* Antetítulo de sección: mismo estilo en toda la web */
+  .eyebrow {
+    @apply inline-flex items-center gap-3 font-display font-bold text-xs uppercase text-levante-granate;
+    letter-spacing: 0.18em;
+  }
+
+  .eyebrow::before,
+  .eyebrow-center::after {
+    content: "";
+    @apply h-px w-8 bg-levante-dorado;
+  }
+
   /* Category badge styles */
   .badge-category {
     @apply inline-flex items-center px-3 py-1 text-xs font-bold uppercase tracking-wider rounded-full;
