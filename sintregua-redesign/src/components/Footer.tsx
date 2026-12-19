@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { COMPANY_INFO, SOCIAL_LINKS, FOOTER_LINKS, IMAGES } from "@/lib/constants";
+import BrandLogo from "@/components/BrandLogo";
 
 const socialLinks = [
   {
@@ -61,15 +62,8 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-16">
           {/* Brand column */}
           <div className="lg:col-span-2">
-            <Link href="/" className="inline-block mb-6 group">
-              <div className="flex items-center gap-2">
-                <span className="font-display font-black text-2xl tracking-tight text-white group-hover:text-levante-dorado transition-colors duration-300">
-                  Sin Tregua
-                </span>
-                <span className="font-display font-black text-2xl tracking-tight text-white/70 group-hover:text-levante-dorado-light transition-colors duration-300">
-                  Radio
-                </span>
-              </div>
+            <Link href="/" aria-label="Sin Tregua Radio, inicio" className="inline-block mb-6 group">
+              <BrandLogo nameClassName="group-hover:text-levante-dorado-light transition-colors duration-300" />
             </Link>
             <p className="text-white/60 text-base leading-relaxed mb-6 max-w-md">
               {COMPANY_INFO.tagline}

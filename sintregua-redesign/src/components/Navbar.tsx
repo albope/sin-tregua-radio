@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import { NAV_LINKS, SOCIAL_LINKS } from "@/lib/constants";
+import BrandLogo from "@/components/BrandLogo";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -56,24 +57,13 @@ export default function Navbar() {
     >
       <nav className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="flex items-center justify-between">
-          {/* Logo texto de Sin Tregua */}
-          <Link href="/" className="group flex items-center gap-2">
-            <div className="flex items-center gap-2">
-              <span className={`font-display font-black text-2xl tracking-tight transition-all duration-300 ${
-                scrolled
-                  ? "text-white"
-                  : "text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]"
-              }`}>
-                Sin Tregua
-              </span>
-              <span className={`font-display font-black text-2xl tracking-tight transition-all duration-300 ${
-                scrolled
-                  ? "text-white"
-                  : "text-white/90 drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]"
-              }`}>
-                Radio
-              </span>
-            </div>
+          {/* Logotipo: sello ST + rótulo */}
+          <Link href="/" aria-label="Sin Tregua Radio, inicio" className="flex items-center">
+            <BrandLogo
+              className={`transition-[filter] duration-300 ${
+                scrolled ? "" : "drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)]"
+              }`}
+            />
           </Link>
 
           {/* Desktop Navigation */}
