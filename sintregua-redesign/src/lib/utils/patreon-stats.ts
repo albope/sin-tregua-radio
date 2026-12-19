@@ -58,8 +58,9 @@ export function validatePatreonStats(data: any): boolean {
 /**
  * Formatea un número con separador de miles
  * @param num - Número a formatear
- * @returns String formateado (ej: 1,534)
+ * @returns String formateado (ej: 1.534)
  */
 export function formatPatreonNumber(num: number): string {
-  return num.toLocaleString("es-ES");
+  // toLocaleString("es-ES") no agrupa los números de cuatro cifras (1887)
+  return String(num).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 }
