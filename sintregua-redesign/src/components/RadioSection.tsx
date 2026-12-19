@@ -78,7 +78,7 @@ export default function RadioSection() {
         </h2>
 
         {/* Player Card */}
-        <div className="bg-gradient-to-br from-levante-azul to-levante-azul-deep rounded-3xl p-8 lg:p-10 shadow-glow-azul">
+        <div className="bg-gradient-to-br from-levante-azul to-levante-azul-deep rounded-3xl p-6 sm:p-8 lg:p-10 shadow-glow-azul">
           <div className="flex items-center gap-4 mb-6">
             {/* Indicador de emisión */}
             <div className="relative flex items-center gap-3">
@@ -111,7 +111,7 @@ export default function RadioSection() {
           </div>
 
           {/* Player Controls */}
-          <div className="flex items-center gap-6">
+          <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-6 sm:flex sm:gap-6">
             {/* Botón Play con Visualizador */}
             <div className="flex-shrink-0 flex items-center gap-3">
               <button
@@ -136,20 +136,21 @@ export default function RadioSection() {
                 )}
               </button>
 
-              {/* Visualizador de audio - 5 barras en móvil, 8 en desktop */}
-              <AudioVisualizer barCount={5} className="flex sm:hidden" />
+              {/* Visualizador de audio (en móvil no cabe junto al título) */}
               <AudioVisualizer barCount={8} className="hidden sm:flex" />
             </div>
 
             {/* Info y Controles */}
-            <div className="flex-1 min-w-0">
-              <h3 className="text-white font-display font-bold text-lg mb-1">Sin Tregua FM</h3>
-              <p className="text-white/70 text-sm mb-4">
-                {isPlaying ? "Emisión en directo" : "Haz clic para escuchar"}
-              </p>
+            <div className="contents sm:block sm:flex-1 sm:min-w-0">
+              <div className="min-w-0">
+                <h3 className="text-white font-display font-bold text-lg mb-1">Sin Tregua FM</h3>
+                <p className="text-white/70 text-sm sm:mb-4">
+                  {isPlaying ? "Emisión en directo" : "Haz clic para escuchar"}
+                </p>
+              </div>
 
-              {/* Control de volumen */}
-              <div className="flex items-center gap-3">
+              {/* Control de volumen: en móvil ocupa su propia fila */}
+              <div className="col-span-3 order-last sm:order-none flex items-center gap-3">
                 {isIOS ? (
                   // iOS: Mensaje sutil (iOS no permite controlar volumen programáticamente)
                   <div className="flex items-center gap-2 text-white/50">
@@ -176,7 +177,7 @@ export default function RadioSection() {
                     </button>
 
                     {/* Slider de volumen con barra de progreso visual */}
-                    <div className="flex-1 min-w-[100px] max-w-xs relative">
+                    <div className="flex-1 min-w-[100px] sm:max-w-xs relative">
                       {/* Barra de fondo */}
                       <div className="absolute top-1/2 -translate-y-1/2 left-0 right-0 h-2 bg-white/20 rounded-full" />
                       {/* Barra de progreso */}
