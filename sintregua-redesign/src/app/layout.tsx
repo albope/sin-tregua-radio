@@ -54,6 +54,14 @@ export const metadata: Metadata = {
     siteName: "Sin Tregua Radio",
     locale: "es_ES",
     type: "website",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Sin Tregua Radio: el programa con más sentimiento de la radiodifusión mundial",
+      },
+    ],
   },
 
   twitter: {
@@ -63,6 +71,7 @@ export const metadata: Metadata = {
       "Vive con nosotros la pasión del Levante UD. Noticias, análisis y radio en directo.",
     site: "@SinTreguaRadio",
     creator: "@SinTreguaRadio",
+    images: ["/og-image.png"],
   },
 
   robots: {
