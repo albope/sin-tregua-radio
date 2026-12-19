@@ -195,15 +195,17 @@ function GalleryPreview() {
             <Link
               key={index}
               href="/galeria"
-              className={`group relative overflow-hidden rounded-2xl ${
+              className={`group relative block overflow-hidden rounded-2xl ${
                 index === 0 ? "md:col-span-2 md:row-span-2" : ""
               }`}
             >
-              <div className={`relative ${index === 0 ? "aspect-[4/3]" : "aspect-square"}`}>
+              {/* La foto grande ocupa toda su celda (2x2) para que la rejilla cuadre */}
+              <div className={`relative ${index === 0 ? "aspect-square md:aspect-auto md:h-full" : "aspect-square"}`}>
                 <Image
                   src={image.src}
                   alt={image.alt}
                   fill
+                  sizes={index === 0 ? "(min-width: 768px) 66vw, 50vw" : "(min-width: 768px) 33vw, 50vw"}
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-levante-azul-deep/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
