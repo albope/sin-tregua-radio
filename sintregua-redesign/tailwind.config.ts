@@ -62,7 +62,7 @@ const config: Config = {
           cream: "#FAFAF8",
           offwhite: "#F5F5F3",
           light: "#EBEBEB",
-          muted: "#9CA3AF",
+          muted: "#5F6875",
           dark: "#1F1F1F",
           charcoal: "#2D2D2D",
         },

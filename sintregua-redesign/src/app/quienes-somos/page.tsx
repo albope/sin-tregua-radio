@@ -73,7 +73,7 @@ export default function QuienesSomosPage() {
               </div>
               <h2 className="font-display font-bold text-2xl text-neutral-dark">Nuestra Historia</h2>
             </div>
-            <p className="text-lg text-neutral-muted leading-relaxed pl-16 text-justify whitespace-pre-line">
+            <p className="text-lg text-neutral-muted leading-relaxed pl-16 whitespace-pre-line">
               {ABOUT_TEXT.history}
             </p>
           </div>
@@ -115,7 +115,7 @@ export default function QuienesSomosPage() {
                     <div className="flex flex-wrap items-center gap-2 mt-1 mb-3">
                       <span className="text-sm text-neutral-muted">({member.birthInfo})</span>
                     </div>
-                    <p className="text-base text-neutral-muted leading-relaxed text-justify">
+                    <p className="text-base text-neutral-muted leading-relaxed">
                       {member.description}
                     </p>
                   </div>
