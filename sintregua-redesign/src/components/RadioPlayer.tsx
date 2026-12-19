@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { useRadioPlayer, AUDIO_DELAY_OPTIONS, RADIO_STREAM_URL } from "@/contexts/RadioPlayerContext";
 import { SOCIAL_LINKS } from "@/lib/constants";
+import { SealMark } from "@/components/BrandLogo";
 
 export default function RadioPlayer() {
   const {
@@ -52,10 +53,10 @@ export default function RadioPlayer() {
   return (
     <>
       {/* Player fijo en la parte inferior */}
-      <section className="fixed bottom-0 left-0 right-0 z-[100] bg-neutral-dark border-t-2 border-levante-dorado shadow-[0_-10px_40px_rgba(0,0,0,0.5)]">
+      <section className="fixed bottom-0 left-0 right-0 z-[100] bg-levante-azul-800 border-t border-levante-dorado shadow-[0_-10px_40px_rgba(0,0,0,0.45)]">
         {/* Overlay de carga cuando se aplica delay en iOS */}
         {isLoading && isIOS && audioDelay > 0 && (
-          <div className="absolute inset-0 bg-black/90 flex items-center justify-center z-10 px-4">
+          <div className="absolute inset-0 bg-levante-azul-900/95 flex items-center justify-center z-10 px-4">
             <div className="flex items-center gap-3">
               <div className="animate-spin w-5 h-5 border-2 border-white/30 border-t-levante-dorado rounded-full shrink-0" />
               <p className="text-white text-sm">Aplicando retardo...</p>
@@ -63,41 +64,13 @@ export default function RadioPlayer() {
             </div>
           </div>
         )}
-        <div className="container mx-auto px-4 py-3">
-          <div className="flex items-center justify-between gap-4">
+        <div className="container mx-auto px-3 sm:px-4 py-2.5 sm:py-3">
+          <div className="flex items-center justify-between gap-1.5 sm:gap-4">
 
-            {/* Icono de Radio/Antena */}
-            <div className={`relative flex items-center justify-center w-12 h-12 rounded-full shrink-0 transition-colors duration-300 ${isPlaying ? 'bg-levante-granate shadow-glow-granate' : 'bg-neutral-dark border-2 border-white/20'}`}>
-              {/* Ondas animadas (solo cuando reproduce) */}
-              <span className={`absolute inline-flex h-full w-full rounded-full bg-levante-granate transition-opacity duration-300 ${isPlaying ? 'animate-ping opacity-50' : 'opacity-0'}`} />
-
-              {/* Icono de antena con ondas */}
-              <svg className="relative w-6 h-6" viewBox="0 0 24 24" fill="none">
-                {/* Punto central (antena) */}
-                <circle
-                  cx="12"
-                  cy="12"
-                  r="3"
-                  className={`transition-colors duration-300 ${isPlaying ? 'fill-white' : 'fill-white/50'}`}
-                />
-
-                {/* Onda interior */}
-                <path
-                  d="M8.11 15.89a5.99 5.99 0 0 1 0-7.78M15.89 8.11a5.99 5.99 0 0 1 0 7.78"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  className={`transition-all duration-300 ${isPlaying ? 'stroke-white animate-pulse' : 'stroke-white/30'}`}
-                />
-
-                {/* Onda exterior */}
-                <path
-                  d="M5.64 18.36a9.97 9.97 0 0 1 0-12.72M18.36 5.64a9.97 9.97 0 0 1 0 12.72"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  className={`transition-all duration-300 ${isPlaying ? 'stroke-white/80 animate-pulse' : 'stroke-white/20'}`}
-                  style={isPlaying ? { animationDelay: '0.15s' } : {}}
-                />
-              </svg>
+            {/* Sello de la emisora, con un halo cuando está sonando */}
+            <div className="relative shrink-0 hidden min-[390px]:block" aria-hidden="true">
+              <span className={`absolute inset-1 rounded-xl bg-levante-dorado transition-opacity duration-300 ${isPlaying ? 'animate-ping opacity-40' : 'opacity-0'}`} />
+              <SealMark className="relative w-9 h-9 sm:w-11 sm:h-11" />
             </div>
 
             {/* Botón Play/Pause */}
@@ -105,34 +78,42 @@ export default function RadioPlayer() {
               onClick={togglePlay}
               disabled={isLoading}
               aria-label={isPlaying ? "Pausar radio" : "Reproducir radio"}
-              className="flex items-center justify-center w-14 h-14 bg-levante-azul hover:bg-levante-azul-light rounded-full transition-colors disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
+              className="flex items-center justify-center w-11 h-11 sm:w-14 sm:h-14 bg-levante-granate hover:bg-levante-granate-light rounded-full shadow-glow-granate transition-colors disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
             >
               {isLoading ? (
-                <svg className="w-6 h-6 animate-spin text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <svg className="w-5 h-5 sm:w-6 sm:h-6 animate-spin text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                   <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                   <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                 </svg>
               ) : isPlaying ? (
-                <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                <svg className="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z" />
                 </svg>
               ) : (
-                <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                <svg className="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M8 5v14l11-7z" />
                 </svg>
               )}
             </button>
 
-            {/* Info */}
-            <div className="flex-1 min-w-0 hidden sm:block">
-              <p className="text-white font-display font-bold text-sm truncate">Sin Tregua Radio</p>
+            {/* Nombre y estado: siempre visibles, también en móvil */}
+            <div className="flex-1 min-w-0">
+              <p className="text-white font-display font-bold text-[13px] sm:text-sm leading-tight truncate">Sin Tregua Radio</p>
               {isLoading && loadingState === 'reconnecting' ? (
                 <p className="text-levante-dorado text-xs truncate animate-pulse">
                   Volviendo al directo...
                 </p>
               ) : (
-                <p className="text-white/70 text-xs truncate">
-                  {isPlaying ? "Emisión en directo" : "Haz clic para escuchar"}
+                <p className="flex items-center gap-1.5 text-white/70 text-xs truncate">
+                  <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${isPlaying ? 'bg-levante-dorado-light animate-pulse' : 'bg-white/40'}`} />
+                  {isPlaying ? (
+                    "En directo"
+                  ) : (
+                    <>
+                      <span className="sm:hidden truncate">Toca para escuchar</span>
+                      <span className="hidden sm:inline truncate">Haz clic para escuchar</span>
+                    </>
+                  )}
                 </p>
               )}
             </div>
@@ -141,7 +122,7 @@ export default function RadioPlayer() {
             <div className="relative">
               <button
                 onClick={() => setShowDelayMenu(!showDelayMenu)}
-                className="flex items-center gap-2 px-3 py-2 bg-white/10 hover:bg-white/20 rounded-lg transition-colors"
+                className="flex items-center gap-2 px-2 sm:px-3 py-2 bg-white/10 hover:bg-white/20 rounded-lg transition-colors"
                 aria-label="Configurar retardo de audio"
                 title="Sincronizar con TV"
               >
@@ -161,7 +142,7 @@ export default function RadioPlayer() {
                     className="fixed inset-0 z-40"
                     onClick={() => setShowDelayMenu(false)}
                   />
-                  <div className="absolute bottom-full mb-2 left-0 sm:right-0 sm:left-auto bg-neutral-dark border border-white/20 rounded-lg shadow-xl overflow-hidden min-w-[200px] z-50 relative">
+                  <div className="absolute bottom-full mb-2 left-0 sm:right-0 sm:left-auto bg-levante-azul-800 border border-white/20 rounded-lg shadow-xl overflow-hidden min-w-[200px] z-50 relative">
                     <div className="p-2 border-b border-white/10">
                       <p className="text-white text-xs font-semibold">Retardo de audio</p>
                       <p className="text-white/60 text-xs">Para sincronizar con TV</p>
@@ -175,7 +156,7 @@ export default function RadioPlayer() {
                         }}
                         className={`w-full text-left px-4 py-2 text-sm transition-colors ${
                           audioDelay === option.value
-                            ? "bg-levante-azul text-white font-semibold"
+                            ? "bg-levante-granate text-white font-semibold"
                             : "text-white/80 hover:bg-white/10"
                         }`}
                       >
@@ -185,7 +166,7 @@ export default function RadioPlayer() {
                     {/* Footer con tip específico para iOS */}
                     {isIOS && audioDelay > 0 && (
                       <div className="p-2 border-t border-white/10 bg-black/20">
-                        <p className="text-yellow-400/70 text-[10px] text-center">
+                        <p className="text-levante-dorado-light/80 text-[10px] text-center">
                           El audio comenzará tras {audioDelay}s de retardo
                         </p>
                       </div>
@@ -221,7 +202,7 @@ export default function RadioPlayer() {
                     value={volume}
                     onChange={handleVolumeChange}
                     aria-label="Control de volumen"
-                    className="w-24 h-2 bg-white/20 rounded-full appearance-none cursor-pointer accent-levante-azul"
+                    className="w-24 h-2 bg-white/20 rounded-full appearance-none cursor-pointer accent-levante-dorado"
                   />
                   <span className="text-white text-sm font-medium w-10 text-right">
                     {Math.round(volume * 100)}%
@@ -232,7 +213,7 @@ export default function RadioPlayer() {
                 <div className="md:hidden relative">
                   <button
                     onClick={() => setShowVolumeSlider(!showVolumeSlider)}
-                    className="p-2 hover:bg-white/10 rounded-lg transition-colors"
+                    className="p-1.5 hover:bg-white/10 rounded-lg transition-colors"
                     aria-label="Controlar volumen"
                   >
                     <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
@@ -250,7 +231,7 @@ export default function RadioPlayer() {
                         className="fixed inset-0 z-40"
                         onClick={() => setShowVolumeSlider(false)}
                       />
-                      <div className="absolute bottom-full mb-2 right-0 bg-neutral-dark border border-white/20 rounded-lg shadow-xl p-4 z-50">
+                      <div className="absolute bottom-full mb-2 right-0 bg-levante-azul-800 border border-white/20 rounded-lg shadow-xl p-4 z-50">
                         <p className="text-white text-xs font-semibold mb-2">Volumen</p>
                         <div className="flex items-center gap-2">
                           <input
@@ -260,7 +241,7 @@ export default function RadioPlayer() {
                             step="0.01"
                             value={volume}
                             onChange={handleVolumeChange}
-                            className="w-32 h-2 bg-white/20 rounded-full appearance-none cursor-pointer accent-levante-azul"
+                            className="w-32 h-2 bg-white/20 rounded-full appearance-none cursor-pointer accent-levante-dorado"
                           />
                           <span className="text-white text-sm font-medium w-10">
                             {Math.round(volume * 100)}%
@@ -282,8 +263,7 @@ export default function RadioPlayer() {
               title="Abrir en Zeno.fm"
               aria-label="Abrir radio en Zeno.fm"
             >
-              <span className="absolute inset-0 rounded bg-levante-dorado/30 blur-md group-hover:bg-levante-dorado/50 transition-all duration-300" />
-              <span className="relative px-2.5 py-1 text-xs font-bold bg-neutral-dark border border-levante-dorado/60 text-levante-dorado rounded group-hover:border-levante-dorado group-hover:text-white group-hover:bg-levante-dorado/20 transition-all duration-300">
+                            <span className="relative px-2 sm:px-2.5 py-1 text-[11px] sm:text-xs font-bold border border-levante-dorado/60 text-levante-dorado-light rounded group-hover:border-levante-dorado group-hover:text-white group-hover:bg-levante-dorado/20 transition-all duration-300">
                 ZENO
               </span>
             </a>
