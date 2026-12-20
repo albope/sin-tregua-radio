@@ -69,6 +69,7 @@ export const UPLOADS_URL = `${BASE_URL}/wp-content/uploads`;
 // Redes sociales y enlaces externos reales
 export const SOCIAL_LINKS = {
   twitter: "https://x.com/SinTreguaRadio",
+  instagram: "https://www.instagram.com/sintreguaradio/",
   tiktok: "https://www.tiktok.com/@sintreguaradio",
   facebook: "https://www.facebook.com/SinTregua.es",
   patreon: "https://www.patreon.com/c/sintregua",
